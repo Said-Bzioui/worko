@@ -211,7 +211,6 @@ describe('DB-05 Project Management (PostgreSQL integration)', () => {
     });
     await prisma.workspaceMember.create({
       data: {
-        ref: `team_${randomUUID().replaceAll('-', '')}`,
         workspaceId: otherWorkspaceId,
         userId: otherTenantUser.id,
         status: MembershipStatus.ACTIVE,
