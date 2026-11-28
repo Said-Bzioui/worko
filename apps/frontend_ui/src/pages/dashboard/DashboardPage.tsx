@@ -1,6 +1,6 @@
 import { Activity, ArrowDownToLine, ArrowRight, Building2, LayoutDashboard, LogOut, Plus, Sparkles, Users, Layers3 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -27,12 +27,11 @@ function SummaryCard({ title, value, description, icon: Icon }: { title: string;
 export function DashboardPage() {
   const { session, isLoading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { orgRef } = useParams<{ orgRef: string }>();
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [workspaceData, setWorkspaceData] = useState<{ orgRef: string; items: Workspace[] }>({ orgRef: '', items: [] });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const selectedRef = searchParams.get('org');
 
   useEffect(() => {
     if (authLoading) return;
@@ -55,17 +54,17 @@ export function DashboardPage() {
     return () => { active = false; };
   }, [authLoading, navigate, session?.user]);
 
+  const organization = useMemo(
+    () => organizations.find((item) => item.ref === orgRef) ?? null,
+    [organizations, orgRef],
+  );
+
   useEffect(() => {
     if (!organizations.length) return;
-    if (!selectedRef || !organizations.some((item) => item.ref === selectedRef)) {
-      setSearchParams({ org: organizations[0]!.ref }, { replace: true });
+    if (!orgRef || !organizations.some((item) => item.ref === orgRef)) {
+      navigate(`/orgs/${encodeURIComponent(organizations[0]!.ref)}/dashboard`, { replace: true });
     }
-  }, [organizations, selectedRef, setSearchParams]);
-
-  const organization = useMemo(
-    () => organizations.find((item) => item.ref === selectedRef) ?? organizations[0] ?? null,
-    [organizations, selectedRef],
-  );
+  }, [navigate, orgRef, organizations]);
 
   useEffect(() => {
     if (!organization) return;
@@ -97,11 +96,11 @@ export function DashboardPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-[248px] flex-col border-r border-[#e8ece5] bg-white px-4 py-5 lg:flex">
-        <Link to="/dashboard" className="mb-8 flex items-center px-2"><img src="/worko-logo.svg" alt="Worko" className="h-7 w-auto" /></Link>
-        <label className="flex items-center gap-3 rounded-xl border border-[#e8ece5] p-2.5 transition hover:bg-[#f8f9f6]"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]"><Building2 className="size-4" /></span><span className="min-w-0 flex-1"><span className="mb-1 block text-[9px] text-[#8f968d]">Organization</span><select aria-label="Select organization" value={organization?.ref ?? ''} onChange={(event) => setSearchParams({ org: event.target.value })} className="w-full truncate bg-transparent text-xs font-semibold outline-none">{organizations.map((item) => <option key={item.ref} value={item.ref}>{item.name} · {item.roleKeys.includes('org_admin') ? 'Admin' : 'Member'}</option>)}</select></span></label>
+        <Link to={organization ? `/orgs/${encodeURIComponent(organization.ref)}/dashboard` : '/'} className="mb-8 flex items-center px-2"><img src="/worko-logo.svg" alt="Worko" className="h-7 w-auto" /></Link>
+        <label className="flex items-center gap-3 rounded-xl border border-[#e8ece5] p-2.5 transition hover:bg-[#f8f9f6]"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]"><Building2 className="size-4" /></span><span className="min-w-0 flex-1"><span className="mb-1 block text-[9px] text-[#8f968d]">Organization</span><select aria-label="Select organization" value={organization?.ref ?? ''} onChange={(event) => navigate(`/orgs/${encodeURIComponent(event.target.value)}/dashboard`)} className="w-full truncate bg-transparent text-xs font-semibold outline-none">{organizations.map((item) => <option key={item.ref} value={item.ref}>{item.name} · {item.roleKeys.includes('org_admin') ? 'Admin' : 'Member'}</option>)}</select></span></label>
         <div className="mt-7 px-3 text-[10px] font-semibold tracking-[0.14em] text-[#a0a69d] uppercase">Workspace</div>
         <nav className="mt-2 space-y-1">
-          <Link to={`/dashboard?org=${organization?.ref ?? ''}`} className="flex items-center gap-3 rounded-xl bg-[#EEF2FF] px-3 py-2.5 text-xs font-semibold text-[#4338CA]"><LayoutDashboard className="size-4" /> Overview</Link>
+          <Link to={organization ? `/orgs/${encodeURIComponent(organization.ref)}/dashboard` : '/'} className="flex items-center gap-3 rounded-xl bg-[#EEF2FF] px-3 py-2.5 text-xs font-semibold text-[#4338CA]"><LayoutDashboard className="size-4" /> Overview</Link>
           <a href="#your-workspaces" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-[#697267] transition hover:bg-[#F8F8FF]"><Layers3 className="size-4" /> Workspaces</a>
           {isAdmin && <a href="#team-access" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-[#697267] transition hover:bg-[#F8F8FF]"><Users className="size-4" /> Team access</a>}
         </nav>
@@ -120,7 +119,7 @@ export function DashboardPage() {
         <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-xs font-medium text-[#8b9388]">{formatDate()}</p><h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">Good morning, {session?.user.name.split(' ')[0]} <span aria-hidden="true">✳</span></h1><p className="mt-2 text-sm text-[#7c8579]">Here’s your organization at a glance.</p></div>
-            {isAdmin && organization && <Button render={<Link to={`/onboarding?orgRef=${encodeURIComponent(organization.ref)}`} />} className="rounded-xl"><Plus data-icon="inline-start" /> Add workspace</Button>}
+            {isAdmin && organization && <Button render={<Link to={`/orgs/${encodeURIComponent(organization.ref)}/onboarding`} />} className="rounded-xl"><Plus data-icon="inline-start" /> Add workspace</Button>}
           </div>
 
           {error && <Alert variant="destructive" className="mt-6"><AlertDescription>{error}</AlertDescription></Alert>}
@@ -133,10 +132,10 @@ export function DashboardPage() {
 
           <section id="your-workspaces" className="mt-9">
             <div className="mb-4 flex items-center justify-between"><div><h2 className="text-base font-semibold">Your workspaces</h2><p className="mt-1 text-xs text-[#8a9287]">Places where your team plans and delivers work.</p></div><span className="rounded-full border border-[#e4e9e1] bg-white px-3 py-1 text-[10px] font-medium text-[#737c70]">{workspaces.length} total</span></div>
-            {isLoadingWorkspaces ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><div className="h-36 animate-pulse rounded-2xl bg-[#e9ede6]" /><div className="h-36 animate-pulse rounded-2xl bg-[#e9ede6]" /></div> : workspaces.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{workspaces.map((workspace, index) => <article key={workspace.ref} className="group rounded-2xl border border-[#e6eae3] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#c7d2fe] hover:shadow-[0_18px_40px_-30px_rgba(37,60,41,.28)]"><div className="flex items-start justify-between"><span className={`flex size-10 items-center justify-center rounded-xl ${index % 3 === 0 ? 'bg-[#EEF2FF] text-[#4F46E5]' : index % 3 === 1 ? 'bg-[#f3efe5] text-[#8a7651]' : 'bg-[#eceef5] text-[#687493]'}`}><Layers3 className="size-4" /></span></div><h3 className="mt-4 text-sm font-semibold">{workspace.name}</h3><p className="mt-1 text-[11px] text-[#90978d]">{workspace._count.projects} projects · {workspace._count.members} members</p><div className="mt-5 flex items-center justify-between border-t border-[#f0f2ee] pt-3"><span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#4F46E5]"><span className="size-1.5 rounded-full bg-[#6366F1]" /> Active</span><span className="text-[10px] font-medium text-[#92998f]">Workspace</span></div></article>)}</div> : <div className="rounded-2xl border border-dashed border-[#d8dfd4] bg-white/60 p-8 text-center"><span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4338CA]"><Layers3 className="size-5" /></span><h3 className="mt-3 text-sm font-semibold">A clean slate for your team</h3><p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-[#879084]">{isAdmin ? 'Create your first workspace so everyone has a clear place to collaborate.' : 'Your organization does not have a workspace yet. Ask an admin to create one.'}</p>{isAdmin && organization && <Link to={`/onboarding?orgRef=${encodeURIComponent(organization.ref)}`} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white">Create workspace <ArrowRight className="size-3.5" /></Link>}</div>}
+            {isLoadingWorkspaces ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><div className="h-36 animate-pulse rounded-2xl bg-[#e9ede6]" /><div className="h-36 animate-pulse rounded-2xl bg-[#e9ede6]" /></div> : workspaces.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{workspaces.map((workspace, index) => <article key={workspace.ref} className="group rounded-2xl border border-[#e6eae3] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#c7d2fe] hover:shadow-[0_18px_40px_-30px_rgba(37,60,41,.28)]"><div className="flex items-start justify-between"><span className={`flex size-10 items-center justify-center rounded-xl ${index % 3 === 0 ? 'bg-[#EEF2FF] text-[#4F46E5]' : index % 3 === 1 ? 'bg-[#f3efe5] text-[#8a7651]' : 'bg-[#eceef5] text-[#687493]'}`}><Layers3 className="size-4" /></span></div><h3 className="mt-4 text-sm font-semibold">{workspace.name}</h3><p className="mt-1 text-[11px] text-[#90978d]">{workspace._count.projects} projects · {workspace._count.members} members</p><div className="mt-5 flex items-center justify-between border-t border-[#f0f2ee] pt-3"><span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#4F46E5]"><span className="size-1.5 rounded-full bg-[#6366F1]" /> Active</span><span className="text-[10px] font-medium text-[#92998f]">Workspace</span></div></article>)}</div> : <div className="rounded-2xl border border-dashed border-[#d8dfd4] bg-white/60 p-8 text-center"><span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4338CA]"><Layers3 className="size-5" /></span><h3 className="mt-3 text-sm font-semibold">A clean slate for your team</h3><p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-[#879084]">{isAdmin ? 'Create your first workspace so everyone has a clear place to collaborate.' : 'Your organization does not have a workspace yet. Ask an admin to create one.'}</p>{isAdmin && organization && <Link to={`/orgs/${encodeURIComponent(organization.ref)}/onboarding`} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white">Create workspace <ArrowRight className="size-3.5" /></Link>}</div>}
           </section>
 
-          {isAdmin && <section id="team-access" className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e6eae3] bg-[#EEF2FF] p-5 sm:p-6"><div className="flex items-start gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#4338CA]"><Sparkles className="size-4" /></span><div><h2 className="text-sm font-semibold">Your organization is ready</h2><p className="mt-1 max-w-xl text-xs leading-5 text-[#758172]">Create a workspace for each team’s work. Membership and permissions stay scoped to your organization.</p></div></div>{organization && <Link to={`/onboarding?orgRef=${encodeURIComponent(organization.ref)}`} className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#d8e2d5] bg-white px-3 text-xs font-semibold text-[#4F46E5]">Create workspace <ArrowRight className="size-3.5" /></Link>}</section>}
+          {isAdmin && <section id="team-access" className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e6eae3] bg-[#EEF2FF] p-5 sm:p-6"><div className="flex items-start gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#4338CA]"><Sparkles className="size-4" /></span><div><h2 className="text-sm font-semibold">Your organization is ready</h2><p className="mt-1 max-w-xl text-xs leading-5 text-[#758172]">Create a workspace for each team’s work. Membership and permissions stay scoped to your organization.</p></div></div>{organization && <Link to={`/orgs/${encodeURIComponent(organization.ref)}/onboarding`} className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#d8e2d5] bg-white px-3 text-xs font-semibold text-[#4F46E5]">Create workspace <ArrowRight className="size-3.5" /></Link>}</section>}
 
           <div className="mt-9 flex items-center justify-between border-t border-[#e7ebe4] pt-5 text-[10px] text-[#9aa096]"><span>WORKO · Keep the work moving.</span><button onClick={() => void handleSignOut()} className="inline-flex items-center gap-1.5 hover:text-[#475c49]"><ArrowDownToLine className="size-3.5 rotate-180" /> Sign out</button></div>
         </main>

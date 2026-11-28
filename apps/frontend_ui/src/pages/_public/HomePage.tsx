@@ -21,7 +21,9 @@ export function HomePage() {
     if (!session || isLoading) return;
     let active = true;
     void organizationService.listMine().then((organizations) => {
-      if (active) navigate(organizations.length ? '/dashboard' : '/onboarding', { replace: true });
+      if (!active) return;
+      const firstOrganization = organizations[0];
+      navigate(firstOrganization ? `/orgs/${encodeURIComponent(firstOrganization.ref)}/dashboard` : '/onboarding', { replace: true });
     }).catch(() => undefined);
     return () => { active = false; };
   }, [isLoading, navigate, session]);
@@ -34,9 +36,10 @@ export function HomePage() {
     }
     try {
       const organizations = await organizationService.listMine();
-      navigate(organizations.length ? '/dashboard' : '/onboarding');
+      const firstOrganization = organizations[0];
+      navigate(firstOrganization ? `/orgs/${encodeURIComponent(firstOrganization.ref)}/dashboard` : '/onboarding');
     } catch {
-      navigate('/dashboard');
+      navigate('/onboarding');
     }
   }
 

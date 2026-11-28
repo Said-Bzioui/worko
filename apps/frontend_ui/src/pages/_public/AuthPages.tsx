@@ -61,7 +61,9 @@ function AuthForm({ mode }: { mode: AuthMode }) {
     if (!session?.user || isLoading) return;
     let active = true;
     void organizationService.listMine().then((organizations) => {
-      if (active) navigate(organizations.length ? '/dashboard' : '/onboarding', { replace: true });
+      if (!active) return;
+      const firstOrganization = organizations[0];
+      navigate(firstOrganization ? `/orgs/${encodeURIComponent(firstOrganization.ref)}/dashboard` : '/onboarding', { replace: true });
     }).catch(() => undefined);
     return () => { active = false; };
   }, [isLoading, navigate, session?.user]);
@@ -95,7 +97,8 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         const values = result.data as { email: string; password: string };
         await signIn(values.email, values.password);
         const organizations = await organizationService.listMine();
-        navigate(organizations.length ? '/dashboard' : '/onboarding', { replace: true });
+        const firstOrganization = organizations[0];
+        navigate(firstOrganization ? `/orgs/${encodeURIComponent(firstOrganization.ref)}/dashboard` : '/onboarding', { replace: true });
       }
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Something went wrong. Please try again.');

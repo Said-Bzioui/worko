@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, Check, CircleUserRound, Layers3, LoaderCircle, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,12 +28,14 @@ function toSlug(value: string) {
 export function OnboardingPage() {
   const { session, isLoading, refreshSession } = useAuth();
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const orgRef = searchParams.get('orgRef');
+  const location = useLocation();
+  const { orgRef } = useParams<{ orgRef: string }>();
   const [step, setStep] = useState<OnboardingStep>(orgRef ? 'workspace' : 'account');
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [organizationName, setOrganizationName] = useState('');
-  const [workspaceName, setWorkspaceName] = useState('');
+  const [workspaceName, setWorkspaceName] = useState(
+    () => (location.state as { workspaceName?: string } | null)?.workspaceName ?? '',
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -72,9 +74,12 @@ export function OnboardingPage() {
         }
         setFieldErrors({});
         const organization = await organizationService.create(result.data.organizationName, toSlug(result.data.organizationName));
-        setSearchParams({ orgRef: organization.ref }, { replace: true });
-        setWorkspaceName(`${result.data.organizationName} workspace`);
-        setStep('workspace');
+        const defaultWorkspaceName = `${result.data.organizationName} workspace`;
+        setWorkspaceName(defaultWorkspaceName);
+        navigate(`/orgs/${encodeURIComponent(organization.ref)}/onboarding`, {
+          replace: true,
+          state: { workspaceName: defaultWorkspaceName },
+        });
         return;
       }
       const result = workspaceSchema.safeParse({ workspaceName });
@@ -85,7 +90,7 @@ export function OnboardingPage() {
       setFieldErrors({});
       if (!orgRef) throw new Error('Organization reference is missing. Please start again.');
       await workspaceService.create(orgRef, result.data.workspaceName, toSlug(result.data.workspaceName));
-      navigate(`/dashboard?org=${encodeURIComponent(orgRef)}`, { replace: true });
+      navigate(`/orgs/${encodeURIComponent(orgRef)}/dashboard`, { replace: true });
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'We could not save this step. Please try again.');
     } finally {
@@ -128,7 +133,7 @@ export function OnboardingPage() {
         <section className="flex flex-col p-6 sm:p-10 lg:p-14">
           <div className="mb-9 flex items-center justify-between">
             <div><p className="text-xs font-semibold tracking-[0.15em] text-[#899186] uppercase">Step 0{stepIndex + 1} of 03</p><div className="mt-3 h-1 w-44 overflow-hidden rounded-full bg-[#edf0eb]"><div className="h-full rounded-full bg-[#4F46E5] transition-all" style={{ width: `${((stepIndex + 1) / steps.length) * 100}%` }} /></div></div>
-            {step === 'workspace' && <Link to={`/dashboard${orgRef ? `?org=${encodeURIComponent(orgRef)}` : ''}`} className="text-xs font-medium text-[#7d867a] hover:text-[#4F46E5]">Skip for now</Link>}
+            {step === 'workspace' && orgRef && <Link to={`/orgs/${encodeURIComponent(orgRef)}/dashboard`} className="text-xs font-medium text-[#7d867a] hover:text-[#4F46E5]">Skip for now</Link>}
           </div>
 
           <div className="max-w-xl">
