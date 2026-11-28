@@ -103,7 +103,7 @@ The frontend development proxy expects the API at http://localhost:3000. The API
 
 For the worker, create **apps/worker/.env** with DATABASE_URL and REDIS_URL=redis://localhost:6379.
 
-Prisma commands read environment variables from **packages/database/.env**. Create that file with the same DATABASE_URL before running migrations.
+Prisma commands load `DATABASE_URL` from **apps/backend_api/.env** by default. This keeps local Prisma commands pointed at the same database as the API; CI and deployment environments can still provide `DATABASE_URL` directly.
 
 Keep real secrets out of Git. Do not commit any .env files.
 

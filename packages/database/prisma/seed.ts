@@ -153,6 +153,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       where: { organizationId_slug: { organizationId: org.id, slug: 'main' } },
       update: {},
       create: {
+        ref: newRef('ws_'),
         organizationId: org.id,
         name: 'Worko Main Workspace',
         slug: 'main',
