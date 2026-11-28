@@ -7,6 +7,14 @@ const prisma = createPrismaClient(process.env.DATABASE_URL);
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const runId = Date.now().toString(36);
 const ref = (prefix: string) => `${prefix}${randomUUID().replaceAll('-', '')}`;
+const issueRelations = (workspaceId: string, projectId: string, statusId: string, userId: string, parentId?: string) => ({
+  workspace: { connect: { id: workspaceId } },
+  project: { connect: { id_workspaceId: { id: projectId, workspaceId } } },
+  status: { connect: { id_workspaceId: { id: statusId, workspaceId } } },
+  createdBy: { connect: { id: userId } },
+  reporter: { connect: { id: userId } },
+  ...(parentId ? { parent: { connect: { id: parentId } } } : {}),
+});
 
 // Track created IDs for clean teardown in reverse dependency order
 const created = {
@@ -215,13 +223,10 @@ describe('WORKO Database Integrity & Constraints', () => {
       });
       return tx.issue.create({
         data: {
-          workspaceId: wsAId,
-          projectId: projectAId,
+          ...issueRelations(wsAId, projectAId, statusTodoAId, userId),
           issueNumber: p.nextIssueNumber - 1,
           title: 'First Issue',
           type: 'EPIC',
-          statusId: statusTodoAId,
-          reporterId: userId,
         },
       });
     });
@@ -233,13 +238,10 @@ describe('WORKO Database Integrity & Constraints', () => {
     await assert.rejects(
       () => prisma.issue.create({
         data: {
-          workspaceId: wsAId,
-          projectId: projectAId,
+          ...issueRelations(wsAId, projectAId, statusTodoAId, userId),
           issueNumber: 1,
           title: 'Dup Number',
           type: 'TASK',
-          statusId: statusTodoAId,
-          reporterId: userId,
         },
       }),
     );
@@ -248,14 +250,10 @@ describe('WORKO Database Integrity & Constraints', () => {
   it('6. enforces Issue parent-child hierarchy and prevents cycles & cross-project parents', async () => {
     const issue2 = await prisma.issue.create({
       data: {
-        workspaceId: wsAId,
-        projectId: projectAId,
-        parentId: issue1Id,
+        ...issueRelations(wsAId, projectAId, statusTodoAId, userId, issue1Id),
         issueNumber: 2,
         title: 'Child Task',
         type: 'TASK',
-        statusId: statusTodoAId,
-        reporterId: userId,
       },
     });
     issue2Id = issue2.id;
@@ -266,7 +264,7 @@ describe('WORKO Database Integrity & Constraints', () => {
     await assert.rejects(
       () => prisma.issue.update({
         where: { id: issue1Id },
-        data: { parentId: issue2Id },
+        data: { parent: { connect: { id: issue2Id } } },
       }),
     );
 
@@ -274,7 +272,7 @@ describe('WORKO Database Integrity & Constraints', () => {
     await assert.rejects(
       () => prisma.issue.update({
         where: { id: issue1Id },
-        data: { parentId: issue1Id },
+        data: { parent: { connect: { id: issue1Id } } },
       }),
     );
 
@@ -282,14 +280,10 @@ describe('WORKO Database Integrity & Constraints', () => {
     await assert.rejects(
       () => prisma.issue.create({
         data: {
-          workspaceId: wsBId,
-          projectId: projectBId,
-          parentId: issue1Id,
+          ...issueRelations(wsBId, projectBId, statusTodoBId, userId, issue1Id),
           issueNumber: 1,
           title: 'Cross Project Child',
           type: 'TASK',
-          statusId: statusTodoBId,
-          reporterId: userId,
         },
       }),
     );
@@ -339,13 +333,10 @@ describe('WORKO Database Integrity & Constraints', () => {
     await assert.rejects(
       () => prisma.issue.create({
         data: {
-          workspaceId: wsAId,
-          projectId: projectAId,
+          ...issueRelations(wsAId, projectAId, statusTodoBId, userId),
           issueNumber: 99,
           title: 'Cross-Tenant Status',
           type: 'BUG',
-          statusId: statusTodoBId,
-          reporterId: userId,
         },
       }),
     );

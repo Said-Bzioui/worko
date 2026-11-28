@@ -75,7 +75,7 @@ export function OnboardingPage() {
   const isLastStep = step === 'workspace';
 
   return (
-    <main className="min-h-screen bg-[#f6f7f4] px-4 py-6 text-[#14142B] sm:px-8 sm:py-9">
+    <main className="worko-scrollbar h-dvh max-h-dvh overflow-y-auto bg-[#f6f7f4] px-4 py-6 text-[#14142B] sm:px-8 sm:py-9">
       <div className="mx-auto flex max-w-6xl items-center justify-between">
         <Link to="/" className="inline-flex items-center"><img src="/worko-logo.svg" alt="Worko" className="h-7 w-auto" /></Link>
         <div className="flex items-center gap-2 rounded-full border border-[#e1e5dd] bg-white px-3 py-1.5"><span className="flex size-6 items-center justify-center rounded-full bg-[#EEF2FF] text-[10px] font-bold text-[#4F46E5]">{session.user.name.slice(0, 1).toUpperCase()}</span><span className="max-w-36 truncate text-xs font-medium text-[#656e63]">{session.user.name}</span></div>

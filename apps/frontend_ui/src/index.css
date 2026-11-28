@@ -140,3 +140,28 @@ input:-webkit-autofill:focus {
   caret-color: #4f46e5;
   transition: background-color 9999s ease-out 0s;
 }
+
+.worko-scrollbar {
+  scrollbar-color: #a5a3e9 transparent;
+  scrollbar-width: thin;
+}
+
+.worko-scrollbar::-webkit-scrollbar {
+  width: 9px;
+}
+
+.worko-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.worko-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: #a5a3e9;
+  background-clip: padding-box;
+}
+
+.worko-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+  background-clip: padding-box;
+}

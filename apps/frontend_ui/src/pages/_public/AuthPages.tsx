@@ -9,7 +9,7 @@ import { organizationService } from '@/services/organization.service';
 
 function AuthFrame({ children, mode }: { children: ReactNode; mode: 'sign-in' | 'sign-up' }) {
   return (
-    <main className="grid h-dvh max-h-dvh overflow-hidden bg-[#f6f7f4] lg:grid-cols-[1fr_1fr]">
+    <main className="worko-scrollbar grid min-h-dvh max-h-dvh overflow-x-hidden overflow-y-auto bg-[#f6f7f4] lg:grid-cols-[1fr_1fr]">
       <section className="relative hidden overflow-hidden bg-[#14142B] p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div className="absolute -top-40 -right-36 size-[34rem] rounded-full border border-white/10" />
         <div className="absolute top-20 -right-14 size-[25rem] rounded-full border border-white/10" />

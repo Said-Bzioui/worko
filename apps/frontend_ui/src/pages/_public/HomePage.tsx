@@ -39,7 +39,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="h-dvh max-h-dvh overflow-hidden bg-[#f7f7f4] text-[#14142B]">
+    <div className="worko-scrollbar h-dvh max-h-dvh overflow-x-hidden overflow-y-auto bg-[#f7f7f4] text-[#14142B]">
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
         <Link to="/" aria-label="Worko home" className="inline-flex items-center">
           <img src="/worko-logo.svg" alt="Worko" className="h-8 w-auto" />
@@ -52,7 +52,7 @@ export function HomePage() {
         </div>
       </header>
 
-      <main className="relative mx-auto grid h-[calc(100dvh-72px)] min-h-0 max-w-7xl items-center gap-6 overflow-hidden px-6 py-5 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-4">
+      <main className="relative mx-auto grid min-h-[calc(100dvh-72px)] max-w-7xl items-center gap-6 px-6 py-5 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-4">
         <div className="pointer-events-none absolute -left-40 top-20 size-[30rem] rounded-full bg-[#EEF2FF] blur-3xl" />
         <section className="relative max-w-xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#dfe4db] bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#4F46E5] shadow-sm">
