@@ -1,7 +1,14 @@
-import { Activity, ArrowDownToLine, ArrowRight, Building2, Command, LayoutDashboard, LogOut, Plus, Search, Sparkles, Users, Layers3 } from 'lucide-react';
+import { Activity, ArrowDownToLine, ArrowRight, Building2, LayoutDashboard, LogOut, Plus, Sparkles, Users, Layers3 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 import { organizationService, type Organization } from '@/services/organization.service';
 import { workspaceService, type Workspace } from '@/services/workspace.service';
 
@@ -11,6 +18,10 @@ function initials(name: string) {
 
 function formatDate() {
   return new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
+}
+
+function SummaryCard({ title, value, description, icon: Icon }: { title: string; value: string | number; description: string; icon: typeof Users }) {
+  return <Card className="border-border/70 shadow-sm"><CardHeader className="flex-row items-center justify-between gap-3"><CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle><span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="size-4" /></span></CardHeader><CardContent><p className="text-2xl font-semibold tracking-tight">{value}</p><p className="mt-1 text-xs text-muted-foreground">{description}</p></CardContent></Card>;
 }
 
 export function DashboardPage() {
@@ -80,11 +91,11 @@ export function DashboardPage() {
   }
 
   if (authLoading || isLoading) {
-    return <div className="flex min-h-screen items-center justify-center bg-[#f5f7f3] text-[#4F46E5]"><div className="size-7 animate-spin rounded-full border-2 border-[#dfe8dc] border-t-[#4F46E5]" /></div>;
+    return <div className="flex min-h-screen flex-col gap-4 bg-background p-8"><Skeleton className="h-14 w-full" /><Skeleton className="h-40 w-full" /><Skeleton className="h-64 w-full" /></div>;
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7f3] text-[#202820]">
+    <div className="min-h-screen bg-background text-foreground">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-[248px] flex-col border-r border-[#e8ece5] bg-white px-4 py-5 lg:flex">
         <Link to="/dashboard" className="mb-8 flex items-center px-2"><img src="/worko-logo.svg" alt="Worko" className="h-7 w-auto" /></Link>
         <label className="flex items-center gap-3 rounded-xl border border-[#e8ece5] p-2.5 transition hover:bg-[#f8f9f6]"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]"><Building2 className="size-4" /></span><span className="min-w-0 flex-1"><span className="mb-1 block text-[9px] text-[#8f968d]">Organization</span><select aria-label="Select organization" value={organization?.ref ?? ''} onChange={(event) => setSearchParams({ org: event.target.value })} className="w-full truncate bg-transparent text-xs font-semibold outline-none">{organizations.map((item) => <option key={item.ref} value={item.ref}>{item.name} · {item.roleKeys.includes('org_admin') ? 'Admin' : 'Member'}</option>)}</select></span></label>
@@ -100,25 +111,24 @@ export function DashboardPage() {
       </aside>
 
       <div className="lg:pl-[248px]">
-        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-[#e8ece5] bg-white/90 px-5 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border/70 bg-background/90 px-5 backdrop-blur-xl sm:px-8">
           <div className="flex items-center gap-3 lg:hidden"><img src="/worko-mark.svg" alt="Worko" className="size-8 rounded-lg" /><span className="text-sm font-semibold">Worko</span></div>
-          <div className="hidden items-center gap-2 text-xs text-[#92998f] lg:flex"><span>Workspace</span><span>/</span><span className="font-medium text-[#4338CA]">Overview</span></div>
-          <div className="flex flex-1 justify-center px-4 lg:justify-end"><div aria-label="Search coming soon" className="hidden h-9 w-full max-w-[340px] items-center gap-2 rounded-xl border border-[#e8ece5] bg-[#fafbf9] px-3 text-xs text-[#9aa096] sm:flex"><Search className="size-3.5" /> Search anything <span className="ml-auto inline-flex items-center gap-1 rounded border border-[#e2e6df] px-1.5 py-0.5 text-[9px]"><Command className="size-3" /> K</span></div></div>
-          <div className="flex items-center gap-3"><span className="hidden h-7 w-px bg-[#e9ece6] sm:block" /><button onClick={() => void handleSignOut()} className="flex items-center gap-2 rounded-full hover:bg-[#F8F8FF] sm:px-1.5 sm:py-1"><span className="flex size-8 items-center justify-center rounded-full bg-[#EEF2FF] text-[10px] font-bold text-[#4338CA]">{initials(session?.user.name ?? '')}</span><span className="hidden text-left sm:block"><span className="block max-w-28 truncate text-[11px] font-semibold">{session?.user.name}</span><span className="block text-[9px] text-[#91988e]">{isAdmin ? 'Admin' : 'Member'}</span></span></button></div>
+          <div className="hidden items-center gap-2 text-sm text-muted-foreground lg:flex"><span>{organization?.name}</span><span aria-hidden="true">/</span><span className="font-medium text-foreground">Overview</span></div>
+          <div className="ml-auto flex items-center gap-3"><Badge variant="secondary">{isAdmin ? 'Organization admin' : 'Team member'}</Badge><Separator orientation="vertical" className="hidden h-7 sm:block" /><Avatar><AvatarFallback>{initials(session?.user.name ?? '')}</AvatarFallback></Avatar><span className="hidden max-w-36 truncate text-sm font-medium sm:block">{session?.user.name}</span><Button variant="ghost" size="sm" onClick={() => void handleSignOut()}><LogOut data-icon="inline-start" /> <span className="hidden sm:inline">Sign out</span></Button></div>
         </header>
 
         <main className="mx-auto max-w-7xl px-5 py-7 sm:px-8 sm:py-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-xs font-medium text-[#8b9388]">{formatDate()}</p><h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">Good morning, {session?.user.name.split(' ')[0]} <span aria-hidden="true">✳</span></h1><p className="mt-2 text-sm text-[#7c8579]">Here’s your organization at a glance.</p></div>
-            {isAdmin && organization && <Link to={`/onboarding?orgRef=${encodeURIComponent(organization.ref)}`} className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#4F46E5] px-4 text-xs font-semibold text-white transition hover:bg-[#4338CA]"><Plus className="size-4" /> Add workspace</Link>}
+            {isAdmin && organization && <Button render={<Link to={`/onboarding?orgRef=${encodeURIComponent(organization.ref)}`} />} className="rounded-xl"><Plus data-icon="inline-start" /> Add workspace</Button>}
           </div>
 
-          {error && <p role="alert" className="mt-6 rounded-xl border border-[#f0d4cf] bg-[#fff4f1] px-4 py-3 text-sm text-[#a24f42]">{error}</p>}
+          {error && <Alert variant="destructive" className="mt-6"><AlertDescription>{error}</AlertDescription></Alert>}
 
           <section className="mt-8 grid gap-4 sm:grid-cols-3">
-            <article className="rounded-2xl border border-[#e6eae3] bg-white p-5"><div className="flex items-center justify-between"><span className="text-xs font-medium text-[#7e877b]">Your role</span><span className="flex size-8 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]"><Users className="size-4" /></span></div><p className="mt-4 text-xl font-semibold">{isAdmin ? 'Organization admin' : 'Team member'}</p><p className="mt-1 text-[11px] text-[#92998f]">Access is based on your assigned role</p></article>
-            <article className="rounded-2xl border border-[#e6eae3] bg-white p-5"><div className="flex items-center justify-between"><span className="text-xs font-medium text-[#7e877b]">Workspaces</span><span className="flex size-8 items-center justify-center rounded-xl bg-[#FFFBEB] text-[#A16207]"><Layers3 className="size-4" /></span></div><p className="mt-4 text-xl font-semibold">{isLoadingWorkspaces ? '…' : workspaces.length}</p><p className="mt-1 text-[11px] text-[#92998f]">Inside {organization?.name}</p></article>
-            <article className="rounded-2xl border border-[#e6eae3] bg-white p-5"><div className="flex items-center justify-between"><span className="text-xs font-medium text-[#7e877b]">Projects</span><span className="flex size-8 items-center justify-center rounded-xl bg-[#edf0f6] text-[#697898]"><Activity className="size-4" /></span></div><p className="mt-4 text-xl font-semibold">{workspaces.reduce((total, workspace) => total + workspace._count.projects, 0)}</p><p className="mt-1 text-[11px] text-[#92998f]">Across your accessible workspaces</p></article>
+            <SummaryCard title="Your role" value={isAdmin ? 'Organization admin' : 'Team member'} description="Access follows your assigned role." icon={Users} />
+            <SummaryCard title="Workspaces" value={isLoadingWorkspaces ? '…' : workspaces.length} description={`Inside ${organization?.name ?? 'your organization'}.`} icon={Layers3} />
+            <SummaryCard title="Projects" value={workspaces.reduce((total, workspace) => total + workspace._count.projects, 0)} description="Across your accessible workspaces." icon={Activity} />
           </section>
 
           <section id="your-workspaces" className="mt-9">

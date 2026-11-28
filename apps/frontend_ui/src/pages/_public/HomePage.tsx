@@ -2,6 +2,8 @@ import { ArrowRight, Check, ChevronRight, CircleDot, Layers3, ShieldCheck, Spark
 import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { organizationService } from '@/services/organization.service';
 
 const capabilities = [
@@ -40,24 +42,20 @@ export function HomePage() {
 
   return (
     <div className="worko-scrollbar h-dvh max-h-dvh overflow-x-hidden overflow-y-auto bg-[#f7f7f4] text-[#14142B]">
-      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-        <Link to="/" aria-label="Worko home" className="inline-flex items-center">
-          <img src="/worko-logo.svg" alt="Worko" className="h-8 w-auto" />
-        </Link>
-        <div className="flex items-center gap-3">
-          <Link to="/sign-in" className="rounded-full px-4 py-2 text-sm font-medium text-[#4F46E5] transition hover:bg-white hover:text-[#14142B]">Log in</Link>
-          <Link to="/sign-up" className="inline-flex items-center gap-2 rounded-full bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA]">
-            Get started <ArrowRight className="size-4" />
-          </Link>
+      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6 lg:px-10">
+          <Link to="/" aria-label="Worko home" className="inline-flex items-center gap-3"><img src="/worko-logo.svg" alt="Worko" className="h-8 w-auto" /><span className="hidden border-l border-border pl-3 text-xs font-medium text-muted-foreground sm:inline">Work, organized.</span></Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Button variant="ghost" render={<Link to="/sign-in" />}>Log in</Button>
+            <Button render={<Link to="/sign-up" />} className="rounded-xl">Get started <ArrowRight data-icon="inline-end" /></Button>
+          </div>
         </div>
       </header>
 
       <main className="relative mx-auto grid min-h-[calc(100dvh-72px)] max-w-7xl items-center gap-6 px-6 py-5 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-4">
         <div className="pointer-events-none absolute -left-40 top-20 size-[30rem] rounded-full bg-[#EEF2FF] blur-3xl" />
         <section className="relative max-w-xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#dfe4db] bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#4F46E5] shadow-sm">
-            <Sparkles className="size-3.5" /> A calmer way to move work forward
-          </div>
+          <Badge variant="secondary" className="h-auto gap-2 rounded-full px-3 py-1.5"><Sparkles data-icon="inline-start" /> A calmer way to move work forward</Badge>
           <h1 className="mt-7 max-w-xl text-5xl leading-[1.04] font-semibold tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]">
             Make room for <span className="text-[#4F46E5]">great work.</span>
           </h1>
@@ -65,9 +63,9 @@ export function HomePage() {
             Worko brings your organization, teams, and projects into one clear structure. Give people the right space to collaborate, and make access easy to manage.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => void start()} disabled={opening} className="inline-flex h-12 items-center gap-2 rounded-full bg-[#4F46E5] px-6 text-sm font-semibold text-white shadow-[0_10px_25px_-12px_rgba(79,70,229,.28)] transition hover:-translate-y-0.5 hover:bg-[#4338CA] disabled:opacity-70">
-              {opening ? 'Opening…' : 'Create your workspace'} <ArrowRight className="size-4" />
-            </button>
+            <Button type="button" size="lg" onClick={() => void start()} disabled={opening} className="h-12 rounded-full px-6 shadow-lg shadow-primary/20 transition hover:-translate-y-0.5">
+              {opening ? 'Opening…' : 'Create your workspace'} <ArrowRight data-icon="inline-end" />
+            </Button>
             <span className="text-sm text-[#7b8078]">Free to get started</span>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">

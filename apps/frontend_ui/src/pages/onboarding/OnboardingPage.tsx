@@ -2,12 +2,17 @@ import { ArrowRight, Building2, Check, CircleUserRound, Layers3, LoaderCircle, S
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Input } from '@/components/ui/input';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
 import { organizationService } from '@/services/organization.service';
 import { userService } from '@/services/user.service';
 import { workspaceService } from '@/services/workspace.service';
+import { displayNameSchema, organizationSchema, workspaceSchema } from '@/schemas/onboarding.schema';
 
 type OnboardingStep = 'account' | 'organization' | 'workspace';
 const steps: Array<{ id: OnboardingStep; label: string; icon: typeof CircleUserRound }> = [
@@ -26,17 +31,19 @@ export function OnboardingPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const orgRef = searchParams.get('orgRef');
   const [step, setStep] = useState<OnboardingStep>(orgRef ? 'workspace' : 'account');
-  const [displayName, setDisplayName] = useState(session?.user.name ?? '');
+  const [displayName, setDisplayName] = useState<string | null>(null);
   const [organizationName, setOrganizationName] = useState('');
   const [workspaceName, setWorkspaceName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!isLoading && !session?.user) navigate('/sign-in', { replace: true });
   }, [isLoading, navigate, session?.user]);
 
   const stepIndex = steps.findIndex((item) => item.id === step);
+  const currentDisplayName = displayName ?? session?.user.name ?? '';
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,20 +51,40 @@ export function OnboardingPage() {
     setIsSubmitting(true);
     try {
       if (step === 'account') {
-        await userService.updateName(displayName.trim());
+        const result = displayNameSchema.safeParse({ displayName: currentDisplayName });
+        if (!result.success) {
+          setFieldErrors({ displayName: result.error.issues[0]?.message ?? 'Check your display name.' });
+          return;
+        }
+        setFieldErrors({});
+        if (result.data.displayName !== session?.user.name) {
+          await userService.updateName(result.data.displayName);
+        }
         await refreshSession();
         setStep('organization');
         return;
       }
       if (step === 'organization') {
-        const organization = await organizationService.create(organizationName.trim(), toSlug(organizationName));
+        const result = organizationSchema.safeParse({ organizationName });
+        if (!result.success) {
+          setFieldErrors({ organizationName: result.error.issues[0]?.message ?? 'Check your organization name.' });
+          return;
+        }
+        setFieldErrors({});
+        const organization = await organizationService.create(result.data.organizationName, toSlug(result.data.organizationName));
         setSearchParams({ orgRef: organization.ref }, { replace: true });
-        setWorkspaceName(`${organizationName.trim()} workspace`);
+        setWorkspaceName(`${result.data.organizationName} workspace`);
         setStep('workspace');
         return;
       }
+      const result = workspaceSchema.safeParse({ workspaceName });
+      if (!result.success) {
+        setFieldErrors({ workspaceName: result.error.issues[0]?.message ?? 'Check your workspace name.' });
+        return;
+      }
+      setFieldErrors({});
       if (!orgRef) throw new Error('Organization reference is missing. Please start again.');
-      await workspaceService.create(orgRef, workspaceName.trim(), toSlug(workspaceName));
+      await workspaceService.create(orgRef, result.data.workspaceName, toSlug(result.data.workspaceName));
       navigate(`/dashboard?org=${encodeURIComponent(orgRef)}`, { replace: true });
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'We could not save this step. Please try again.');
@@ -110,24 +137,26 @@ export function OnboardingPage() {
             <p className="mt-2 text-sm leading-6 text-[#7d857a]">{step === 'account' ? 'Confirm how your teammates will see you.' : step === 'organization' ? 'This is your company or group. You’ll be its first organization admin.' : 'Start with one workspace. You can add more as your team grows.'}</p>
           </div>
 
-          <form onSubmit={(event) => void submit(event)} className="mt-8 max-w-xl space-y-5">
+          <form onSubmit={(event) => void submit(event)} className="mt-8 max-w-xl">
+            <FieldGroup>
             {step === 'account' && <>
-              <label className="block space-y-2"><span className="text-xs font-semibold text-[#515a50]">Display name</span><Input required minLength={2} maxLength={100} autoComplete="name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="h-12 w-full rounded-xl border border-[#dfe4dc] bg-white px-4 text-sm outline-none focus:border-[#6366F1] focus:ring-4 focus:ring-[#6366F1]/10" /></label>
-              <div className="rounded-xl bg-[#F8F8FF] px-4 py-3"><p className="text-[10px] font-semibold tracking-wide text-[#8d958a] uppercase">Signed in as</p><p className="mt-1 text-sm font-medium text-[#485247]">{session.user.email}</p></div>
+              <Field data-invalid={Boolean(fieldErrors.displayName)}><FieldLabel htmlFor="display-name">Display name</FieldLabel><Input id="display-name" autoComplete="name" maxLength={100} value={currentDisplayName} onChange={(event) => setDisplayName(event.target.value)} aria-invalid={Boolean(fieldErrors.displayName)} />{fieldErrors.displayName && <FieldError>{fieldErrors.displayName}</FieldError>}</Field>
+              <Card size="sm" className="bg-muted/40"><CardHeader><CardTitle className="text-xs font-medium text-muted-foreground">Signed in as</CardTitle><CardDescription className="font-medium text-foreground">{session.user.email}</CardDescription></CardHeader></Card>
             </>}
             {step === 'organization' && <>
-              <label className="block space-y-2"><span className="text-xs font-semibold text-[#515a50]">Organization name</span><Input autoFocus required minLength={2} maxLength={120} value={organizationName} onChange={(event) => setOrganizationName(event.target.value)} placeholder="Acme Studio" className="h-12 w-full rounded-xl border border-[#dfe4dc] bg-white px-4 text-sm outline-none focus:border-[#6366F1] focus:ring-4 focus:ring-[#6366F1]/10" /></label>
-              <div className="rounded-xl border border-[#e8ece5] px-4 py-3"><p className="text-[10px] font-semibold tracking-wide text-[#8d958a] uppercase">Organization address</p><p className="mt-1 text-sm text-[#626b60]">worko.app/<span className="font-semibold text-[#4338CA]">{toSlug(organizationName) || 'your-company'}</span></p></div>
-              <div className="rounded-xl bg-[#F5F5FF] p-4 text-xs leading-5 text-[#647063]">You’ll start as an <strong className="font-semibold text-[#4F46E5]">Organization Admin</strong> and can invite teammates after setup.</div>
+              <Field data-invalid={Boolean(fieldErrors.organizationName)}><FieldLabel htmlFor="organization-name">Organization name</FieldLabel><Input id="organization-name" autoFocus maxLength={120} value={organizationName} onChange={(event) => setOrganizationName(event.target.value)} placeholder="Acme Studio" aria-invalid={Boolean(fieldErrors.organizationName)} />{fieldErrors.organizationName && <FieldError>{fieldErrors.organizationName}</FieldError>}</Field>
+              <Card size="sm" className="bg-muted/40"><CardHeader><CardTitle className="text-xs font-medium text-muted-foreground">Organization address</CardTitle><CardDescription>worko.app/<span className="font-medium text-foreground">{toSlug(organizationName) || 'your-company'}</span></CardDescription></CardHeader></Card>
+              <p className="text-sm leading-6 text-muted-foreground">You’ll start as an <Badge variant="secondary">Organization Admin</Badge> and can invite teammates after setup.</p>
             </>}
             {step === 'workspace' && <>
-              <label className="block space-y-2"><span className="text-xs font-semibold text-[#515a50]">Workspace name</span><Input autoFocus required minLength={2} maxLength={120} value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} placeholder="Product and Engineering" className="h-12 w-full rounded-xl border border-[#dfe4dc] bg-white px-4 text-sm outline-none focus:border-[#6366F1] focus:ring-4 focus:ring-[#6366F1]/10" /></label>
-              <label className="block space-y-2"><span className="text-xs font-semibold text-[#515a50]">Workspace address</span><div className="flex h-12 items-center rounded-xl border border-[#dfe4dc] bg-white px-4 text-sm text-[#9aa096]">worko.app/{toSlug(workspaceName) || 'your-workspace'}</div></label>
-              <div className="rounded-xl bg-[#F8F8FF] px-4 py-3 text-xs leading-5 text-[#737c70]">Workspaces keep different teams and ways of working organized inside your organization.</div>
+              <Field data-invalid={Boolean(fieldErrors.workspaceName)}><FieldLabel htmlFor="workspace-name">Workspace name</FieldLabel><Input id="workspace-name" autoFocus maxLength={120} value={workspaceName} onChange={(event) => setWorkspaceName(event.target.value)} placeholder="Product and Engineering" aria-invalid={Boolean(fieldErrors.workspaceName)} />{fieldErrors.workspaceName && <FieldError>{fieldErrors.workspaceName}</FieldError>}</Field>
+              <Field><FieldLabel htmlFor="workspace-address">Workspace address</FieldLabel><Input id="workspace-address" readOnly value={`worko.app/${toSlug(workspaceName) || 'your-workspace'}`} /></Field>
+              <p className="text-sm leading-6 text-muted-foreground">Workspaces keep different teams and ways of working organized inside your organization.</p>
             </>}
 
-            {error && <p role="alert" className="rounded-xl border border-[#f0d4cf] bg-[#fff4f1] px-3 py-2.5 text-xs leading-5 text-[#a24f42]">{error}</p>}
-            <Button type="submit" disabled={isSubmitting} className="h-12 min-w-44 rounded-xl bg-[#4F46E5] px-5 text-sm font-semibold text-white hover:bg-[#4338CA]">{isSubmitting ? <><LoaderCircle className="size-4 animate-spin" /> Saving…</> : <>{isLastStep ? 'Open my dashboard' : 'Continue'} <ArrowRight className="size-4" /></>}</Button>
+            {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
+            <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 min-w-44 rounded-xl">{isSubmitting ? <><LoaderCircle data-icon="inline-start" className="animate-spin" /> Saving…</> : <>{isLastStep ? 'Open my dashboard' : 'Continue'} <ArrowRight data-icon="inline-end" /></>}</Button>
+            </FieldGroup>
           </form>
         </section>
       </div>
