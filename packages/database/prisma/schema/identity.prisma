@@ -26,6 +26,7 @@ model User {
   projectRoleAssignments      ProjectRoleAssignment[]
 
   // Issues & Workflows
+  createdIssues          Issue[]                 @relation("IssueCreator")
   reportedIssues         Issue[]                 @relation("IssueReporter")
   assignedIssues         Issue[]                 @relation("IssueAssignee")
   issueWatchers          IssueWatcher[]

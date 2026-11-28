@@ -13,6 +13,8 @@ import { AuthzModule } from '../authz/authz.module.js';
 import { ROLE_KEYS } from '../authz/rbac.constants.js';
 import { OrganizationsModule } from './organizations.module.js';
 import { WorkspacesModule } from '../workspaces/workspaces.module.js';
+import { UsersModule } from '../users/users.module.js';
+import { ReferenceModule } from '../../common/references/reference.module.js';
 
 describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration)', () => {
   let app: INestApplication;
@@ -28,7 +30,9 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
   let orgAId: string;
   let orgBId: string;
-  let wsAId: string;
+  let orgARef: string;
+  let orgBRef: string;
+  let wsARef: string;
 
   beforeAll(async () => {
     const usersById = new Map<string, { id: string; email: string; name: string }>();
@@ -57,10 +61,12 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
         PrismaModule,
+        ReferenceModule,
         BetterAuthModule,
         AuthzModule,
         OrganizationsModule,
         WorkspacesModule,
+        UsersModule,
       ],
     })
       .overrideProvider(BetterAuthService)
@@ -123,23 +129,52 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
   }, 30_000);
 
   it('1. rejects unauthenticated requests with 401', async () => {
-    await request(app.getHttpServer()).get('/api/v1/organizations').expect(401);
+    await request(app.getHttpServer()).get('/api/v1/orgs').expect(401);
+    await request(app.getHttpServer()).get('/api/v1/users/me').expect(401);
     await request(app.getHttpServer())
-      .post('/api/v1/organizations')
+      .post('/api/v1/orgs')
       .send({ name: 'Unauth Org', slug: 'unauth-org' })
       .expect(401);
   });
 
+  it('protects the profile endpoint and returns only the signed-in user fields', async () => {
+    const profile = await request(app.getHttpServer())
+      .get('/api/v1/users/me')
+      .set('x-test-user-id', userA.id)
+      .expect(200);
+
+    expect(profile.body.data.id).toBe(userA.id);
+    expect(profile.body.data.password).toBeUndefined();
+
+    await request(app.getHttpServer())
+      .get(`/api/v1/users/${userB.id}`)
+      .set('x-test-user-id', userA.id)
+      .expect(404);
+
+    await request(app.getHttpServer())
+      .patch('/api/v1/users/me')
+      .set('x-test-user-id', userA.id)
+      .send({ name: 'User A Updated' })
+      .expect(200);
+  });
+
   it('2 & 3. authenticated user creates organization and receives org_admin role', async () => {
     const res = await request(app.getHttpServer())
-      .post('/api/v1/organizations')
+      .post('/api/v1/orgs')
       .set('x-test-user-id', userA.id)
       .send({ name: 'Tenant Alpha', slug: `tenant-alpha-${runId}` })
       .expect(201);
 
     orgAId = res.body.data.id;
+    orgARef = res.body.data.ref;
     createdOrgIds.push(orgAId);
     expect(res.body.data.slug).toBe(`tenant-alpha-${runId}`);
+
+    const organizationList = await request(app.getHttpServer())
+      .get('/api/v1/orgs')
+      .set('x-test-user-id', userA.id)
+      .expect(200);
+    expect(organizationList.body.data.items[0].roleKeys).toContain(ROLE_KEYS.ORG_ADMIN);
 
     const assignments = await prisma.organizationRoleAssignment.findMany({
       where: { organizationId: orgAId, userId: userA.id },
@@ -150,16 +185,17 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
   it('4. prevents user from accessing another organization', async () => {
     const resB = await request(app.getHttpServer())
-      .post('/api/v1/organizations')
+      .post('/api/v1/orgs')
       .set('x-test-user-id', userB.id)
       .send({ name: 'Tenant Beta', slug: `tenant-beta-${runId}` })
       .expect(201);
 
     orgBId = resB.body.data.id;
+    orgBRef = resB.body.data.ref;
     createdOrgIds.push(orgBId);
 
     await request(app.getHttpServer())
-      .get(`/api/v1/organizations/${orgBId}`)
+      .get(`/api/v1/orgs/${orgBRef}`)
       .set('x-test-user-id', userA.id)
       .expect(403);
   });
@@ -167,23 +203,23 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
   it('5 & 6. requires valid org membership to create workspace and blocks unauthorized workspace access', async () => {
     // User B is NOT a member of orgA -> cannot create workspace in orgA
     await request(app.getHttpServer())
-      .post(`/api/v1/organizations/${orgAId}/workspaces`)
+      .post(`/api/v1/orgs/${orgARef}/workspaces`)
       .set('x-test-user-id', userB.id)
       .send({ name: 'Illegal WS', slug: 'illegal-ws' })
       .expect(403);
 
     // User A creates workspace in orgA
     const wsRes = await request(app.getHttpServer())
-      .post(`/api/v1/organizations/${orgAId}/workspaces`)
+      .post(`/api/v1/orgs/${orgARef}/workspaces`)
       .set('x-test-user-id', userA.id)
       .send({ name: 'Engineering WS', slug: 'eng-ws' })
       .expect(201);
 
-    wsAId = wsRes.body.data.id;
+    wsARef = wsRes.body.data.ref;
 
     // User B cannot access wsA
     await request(app.getHttpServer())
-      .get(`/api/v1/workspaces/${wsAId}`)
+      .get(`/api/v1/orgs/${orgARef}/workspaces/${wsARef}`)
       .set('x-test-user-id', userB.id)
       .expect(403);
   });
@@ -202,34 +238,34 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
     // UserC (org_member) CAN read orgA
     await request(app.getHttpServer())
-      .get(`/api/v1/organizations/${orgAId}`)
+      .get(`/api/v1/orgs/${orgARef}`)
       .set('x-test-user-id', userC.id)
       .expect(200);
 
     // UserC (org_member) CANNOT update orgA settings
     await request(app.getHttpServer())
-      .patch(`/api/v1/organizations/${orgAId}`)
+      .patch(`/api/v1/orgs/${orgARef}`)
       .set('x-test-user-id', userC.id)
       .send({ name: 'Hacked Org' })
       .expect(403);
 
     // UserA (org_admin) adds userC to wsA as ws_member
     await request(app.getHttpServer())
-      .post(`/api/v1/workspaces/${wsAId}/members`)
+      .post(`/api/v1/orgs/${orgARef}/workspaces/${wsARef}/members`)
       .set('x-test-user-id', userA.id)
       .send({ userId: userC.id, roleKey: ROLE_KEYS.WS_MEMBER })
       .expect(201);
 
     // UserC (ws_member) CANNOT add members to wsA
     await request(app.getHttpServer())
-      .post(`/api/v1/workspaces/${wsAId}/members`)
+      .post(`/api/v1/orgs/${orgARef}/workspaces/${wsARef}/members`)
       .set('x-test-user-id', userC.id)
       .send({ userId: userB.id, roleKey: ROLE_KEYS.WS_MEMBER })
       .expect(403);
 
     // UserA promotes userC to ws_manager in wsA
     const roleRes = await request(app.getHttpServer())
-      .patch(`/api/v1/workspaces/${wsAId}/members/${userC.id}/role`)
+      .patch(`/api/v1/orgs/${orgARef}/workspaces/${wsARef}/members/${userC.id}/role`)
       .set('x-test-user-id', userA.id)
       .send({ roleKey: ROLE_KEYS.WS_MANAGER })
       .expect(200);
@@ -237,7 +273,7 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
     // UserC (now ws_manager) STILL cannot add userB (not in orgA) -> 400
     await request(app.getHttpServer())
-      .post(`/api/v1/workspaces/${wsAId}/members`)
+      .post(`/api/v1/orgs/${orgARef}/workspaces/${wsARef}/members`)
       .set('x-test-user-id', userC.id)
       .send({ userId: userB.id, roleKey: ROLE_KEYS.WS_MEMBER })
       .expect(400);
@@ -245,7 +281,7 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
   it('10. rejects cross-tenant access and exposes no sensitive user fields', async () => {
     const membersRes = await request(app.getHttpServer())
-      .get(`/api/v1/organizations/${orgAId}/members`)
+      .get(`/api/v1/orgs/${orgARef}/members`)
       .set('x-test-user-id', userA.id)
       .expect(200);
 
@@ -255,7 +291,7 @@ describe('DB-04 Identity, Organizations, Workspaces & Authorization (Integration
 
     // UserA cannot list members of orgB
     await request(app.getHttpServer())
-      .get(`/api/v1/organizations/${orgBId}/members`)
+      .get(`/api/v1/orgs/${orgBRef}/members`)
       .set('x-test-user-id', userA.id)
       .expect(403);
   });

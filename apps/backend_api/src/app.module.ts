@@ -13,7 +13,10 @@ import { AuthzModule } from './modules/authz/authz.module.js';
 import { OrganizationsModule } from './modules/organizations/organizations.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { WorkspacesModule } from './modules/workspaces/workspaces.module.js';
+import { ProjectsModule } from './modules/projects/projects.module.js';
+import { IssuesModule } from './modules/issues/issues.module.js';
 import { ApiKeyMiddleware } from './middleware/api-key.middleware.js';
+import { ReferenceModule } from './common/references/reference.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,12 +26,15 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       isGlobal: true,
     }),
     PrismaModule,
+    ReferenceModule,
     LoggerModule,
     QueueModule,
     BetterAuthModule,
     AuthzModule,
     OrganizationsModule,
     WorkspacesModule,
+    ProjectsModule,
+    IssuesModule,
     UsersModule,
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,

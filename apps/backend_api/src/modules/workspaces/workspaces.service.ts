@@ -8,6 +8,7 @@ import { MembershipStatus, Prisma } from '@said-bzioui/database';
 import type { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
 import { PrismaService } from '../../lib/prisma/prisma.service.js';
 import { AuthzService } from '../authz/authz.service.js';
+import { ReferenceService } from '../../common/references/reference.service.js';
 import { ROLE_KEYS } from '../authz/rbac.constants.js';
 import type { AddWorkspaceMemberDto } from './dto/add-workspace-member.dto.js';
 import type { CreateWorkspaceDto } from './dto/create-workspace.dto.js';
@@ -18,6 +19,7 @@ export class WorkspacesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly authzService: AuthzService,
+    private readonly references: ReferenceService,
   ) {}
 
   async createInOrganization(
@@ -35,6 +37,7 @@ export class WorkspacesService {
 
         const workspace = await tx.workspace.create({
           data: {
+            ref: this.references.generate('workspace'),
             organizationId,
             name: dto.name.trim(),
             slug: dto.slug.trim().toLowerCase(),
@@ -119,7 +122,7 @@ export class WorkspacesService {
     const workspace = await this.prisma.workspace.findUnique({
       where: { id: workspaceId },
       include: {
-        organization: { select: { id: true, name: true, slug: true } },
+        organization: { select: { id: true, ref: true, name: true, slug: true } },
         _count: {
           select: { members: true, teams: true, projects: true },
         },
@@ -292,6 +295,20 @@ export class WorkspacesService {
       });
       if (!member) {
         throw new NotFoundException('Workspace member not found');
+      }
+
+      const projects = await tx.project.findMany({
+        where: { workspaceId },
+        select: { id: true },
+      });
+      const projectIds = projects.map((project) => project.id);
+      if (projectIds.length > 0) {
+        await tx.projectRoleAssignment.deleteMany({
+          where: { projectId: { in: projectIds }, userId: targetUserId },
+        });
+        await tx.projectMember.deleteMany({
+          where: { projectId: { in: projectIds }, userId: targetUserId },
+        });
       }
 
       await tx.workspaceRoleAssignment.deleteMany({

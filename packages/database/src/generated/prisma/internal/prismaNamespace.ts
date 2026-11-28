@@ -4848,6 +4848,7 @@ export const CustomFieldScalarFieldEnum = {
   fieldKey: 'fieldKey',
   type: 'type',
   description: 'description',
+  archivedAt: 'archivedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4961,6 +4962,7 @@ export const IssueScalarFieldEnum = {
   priority: 'priority',
   resolution: 'resolution',
   statusId: 'statusId',
+  createdById: 'createdById',
   reporterId: 'reporterId',
   assigneeId: 'assigneeId',
   storyPoints: 'storyPoints',
@@ -5085,6 +5087,7 @@ export type WebhookDeliveryScalarFieldEnum = (typeof WebhookDeliveryScalarFieldE
 
 export const ProjectScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   workspaceId: 'workspaceId',
   teamId: 'teamId',
   workflowSchemeId: 'workflowSchemeId',
@@ -5092,6 +5095,7 @@ export const ProjectScalarFieldEnum = {
   key: 'key',
   description: 'description',
   status: 'status',
+  statusBeforeArchive: 'statusBeforeArchive',
   nextIssueNumber: 'nextIssueNumber',
   startDate: 'startDate',
   dueDate: 'dueDate',
@@ -5113,6 +5117,7 @@ export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)
 
 export const ProjectComponentScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   projectId: 'projectId',
   name: 'name',
   description: 'description',
@@ -5125,6 +5130,7 @@ export type ProjectComponentScalarFieldEnum = (typeof ProjectComponentScalarFiel
 
 export const ProjectVersionScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   projectId: 'projectId',
   name: 'name',
   description: 'description',
@@ -5139,6 +5145,7 @@ export type ProjectVersionScalarFieldEnum = (typeof ProjectVersionScalarFieldEnu
 
 export const OrganizationScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   name: 'name',
   slug: 'slug',
   status: 'status',
@@ -5162,6 +5169,7 @@ export type OrganizationMemberScalarFieldEnum = (typeof OrganizationMemberScalar
 
 export const WorkspaceScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   organizationId: 'organizationId',
   name: 'name',
   slug: 'slug',
@@ -5185,6 +5193,7 @@ export type WorkspaceMemberScalarFieldEnum = (typeof WorkspaceMemberScalarFieldE
 
 export const TeamScalarFieldEnum = {
   id: 'id',
+  ref: 'ref',
   workspaceId: 'workspaceId',
   name: 'name',
   key: 'key',

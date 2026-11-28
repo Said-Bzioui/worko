@@ -46,9 +46,16 @@ export class PermissionGuard implements CanActivate {
         ? req.params['organizationId']
         : undefined);
 
+    const projectId =
+      req.tenantContext?.projectId ??
+      (typeof req.params['projectId'] === 'string'
+        ? req.params['projectId']
+        : undefined);
+
     const allowed = await this.authzService.hasPermissions(user.id, required, {
       workspaceId,
       organizationId,
+      projectId,
     });
 
     if (!allowed) {

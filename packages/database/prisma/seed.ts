@@ -19,6 +19,10 @@ function hashPassword(password: string): string {
   return `${salt}:${hash}`;
 }
 
+function newRef(prefix: string): string {
+  return `${prefix}${randomBytes(16).toString('hex')}`;
+}
+
 export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<void> {
   if (process.env.NODE_ENV === 'production') {
     console.warn('Skipping development seed: NODE_ENV is production.');
@@ -107,6 +111,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       where: { slug: 'worko-demo' },
       update: {},
       create: {
+        ref: newRef('org_'),
         name: 'Worko Demo Organization',
         slug: 'worko-demo',
         status: OrganizationStatus.ACTIVE,
@@ -137,6 +142,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       },
       update: {},
       create: {
+        ref: newRef('ws_'),
         organizationId: org.id,
         userId: admin.id,
         roleId: orgAdminRole.id,
@@ -173,6 +179,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       where: { workspaceId_key: { workspaceId: workspace.id, key: 'ENG' } },
       update: {},
       create: {
+        ref: newRef('team_'),
         workspaceId: workspace.id,
         name: 'Engineering',
         key: 'ENG',
@@ -184,6 +191,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       where: { workspaceId_key: { workspaceId: workspace.id, key: 'PROD' } },
       update: {},
       create: {
+        ref: newRef('team_'),
         workspaceId: workspace.id,
         name: 'Product',
         key: 'PROD',
@@ -271,6 +279,7 @@ export async function seedDevelopmentDatabase(prisma: PrismaClient): Promise<voi
       where: { workspaceId_key: { workspaceId: workspace.id, key: 'WORKO' } },
       update: {},
       create: {
+        ref: newRef('prj_'),
         workspaceId: workspace.id,
         teamId: engineeringTeam.id,
         name: 'Worko Platform',

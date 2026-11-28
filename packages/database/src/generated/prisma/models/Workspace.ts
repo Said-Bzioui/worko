@@ -26,6 +26,7 @@ export type AggregateWorkspace = {
 
 export type WorkspaceMinAggregateOutputType = {
   id: string | null
+  ref: string | null
   organizationId: string | null
   name: string | null
   slug: string | null
@@ -36,6 +37,7 @@ export type WorkspaceMinAggregateOutputType = {
 
 export type WorkspaceMaxAggregateOutputType = {
   id: string | null
+  ref: string | null
   organizationId: string | null
   name: string | null
   slug: string | null
@@ -46,6 +48,7 @@ export type WorkspaceMaxAggregateOutputType = {
 
 export type WorkspaceCountAggregateOutputType = {
   id: number
+  ref: number
   organizationId: number
   name: number
   slug: number
@@ -58,6 +61,7 @@ export type WorkspaceCountAggregateOutputType = {
 
 export type WorkspaceMinAggregateInputType = {
   id?: true
+  ref?: true
   organizationId?: true
   name?: true
   slug?: true
@@ -68,6 +72,7 @@ export type WorkspaceMinAggregateInputType = {
 
 export type WorkspaceMaxAggregateInputType = {
   id?: true
+  ref?: true
   organizationId?: true
   name?: true
   slug?: true
@@ -78,6 +83,7 @@ export type WorkspaceMaxAggregateInputType = {
 
 export type WorkspaceCountAggregateInputType = {
   id?: true
+  ref?: true
   organizationId?: true
   name?: true
   slug?: true
@@ -161,6 +167,7 @@ export type WorkspaceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type WorkspaceGroupByOutputType = {
   id: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -192,6 +199,7 @@ export type WorkspaceWhereInput = {
   OR?: Prisma.WorkspaceWhereInput[]
   NOT?: Prisma.WorkspaceWhereInput | Prisma.WorkspaceWhereInput[]
   id?: Prisma.UuidFilter<"Workspace"> | string
+  ref?: Prisma.StringFilter<"Workspace"> | string
   organizationId?: Prisma.UuidFilter<"Workspace"> | string
   name?: Prisma.StringFilter<"Workspace"> | string
   slug?: Prisma.StringFilter<"Workspace"> | string
@@ -220,6 +228,7 @@ export type WorkspaceWhereInput = {
 
 export type WorkspaceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -248,6 +257,7 @@ export type WorkspaceOrderByWithRelationInput = {
 
 export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  ref?: string
   organizationId_slug?: Prisma.WorkspaceOrganizationIdSlugCompoundUniqueInput
   AND?: Prisma.WorkspaceWhereInput | Prisma.WorkspaceWhereInput[]
   OR?: Prisma.WorkspaceWhereInput[]
@@ -276,10 +286,11 @@ export type WorkspaceWhereUniqueInput = Prisma.AtLeast<{
   notificationPreferences?: Prisma.NotificationPreferenceListRelationFilter
   roleAssignments?: Prisma.WorkspaceRoleAssignmentListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
-}, "id" | "organizationId_slug">
+}, "id" | "ref" | "organizationId_slug">
 
 export type WorkspaceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -296,6 +307,7 @@ export type WorkspaceScalarWhereWithAggregatesInput = {
   OR?: Prisma.WorkspaceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WorkspaceScalarWhereWithAggregatesInput | Prisma.WorkspaceScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Workspace"> | string
+  ref?: Prisma.StringWithAggregatesFilter<"Workspace"> | string
   organizationId?: Prisma.UuidWithAggregatesFilter<"Workspace"> | string
   name?: Prisma.StringWithAggregatesFilter<"Workspace"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Workspace"> | string
@@ -306,6 +318,7 @@ export type WorkspaceScalarWhereWithAggregatesInput = {
 
 export type WorkspaceCreateInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -333,6 +346,7 @@ export type WorkspaceCreateInput = {
 
 export type WorkspaceUncheckedCreateInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -360,6 +374,7 @@ export type WorkspaceUncheckedCreateInput = {
 
 export type WorkspaceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -387,6 +402,7 @@ export type WorkspaceUpdateInput = {
 
 export type WorkspaceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -414,6 +430,7 @@ export type WorkspaceUncheckedUpdateInput = {
 
 export type WorkspaceCreateManyInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -424,6 +441,7 @@ export type WorkspaceCreateManyInput = {
 
 export type WorkspaceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -433,6 +451,7 @@ export type WorkspaceUpdateManyMutationInput = {
 
 export type WorkspaceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -468,6 +487,7 @@ export type WorkspaceOrganizationIdSlugCompoundUniqueInput = {
 
 export type WorkspaceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -478,6 +498,7 @@ export type WorkspaceCountOrderByAggregateInput = {
 
 export type WorkspaceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -488,6 +509,7 @@ export type WorkspaceMaxOrderByAggregateInput = {
 
 export type WorkspaceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -780,6 +802,7 @@ export type WorkspaceUpdateOneRequiredWithoutWorkflowSchemesNestedInput = {
 
 export type WorkspaceCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -806,6 +829,7 @@ export type WorkspaceCreateWithoutRoleAssignmentsInput = {
 
 export type WorkspaceUncheckedCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -848,6 +872,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutRoleAssignmentsInput = {
 
 export type WorkspaceUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -874,6 +899,7 @@ export type WorkspaceUpdateWithoutRoleAssignmentsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -900,6 +926,7 @@ export type WorkspaceUncheckedUpdateWithoutRoleAssignmentsInput = {
 
 export type WorkspaceCreateWithoutAutomationRulesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -926,6 +953,7 @@ export type WorkspaceCreateWithoutAutomationRulesInput = {
 
 export type WorkspaceUncheckedCreateWithoutAutomationRulesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -968,6 +996,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutAutomationRulesInput = {
 
 export type WorkspaceUpdateWithoutAutomationRulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -994,6 +1023,7 @@ export type WorkspaceUpdateWithoutAutomationRulesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutAutomationRulesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1020,6 +1050,7 @@ export type WorkspaceUncheckedUpdateWithoutAutomationRulesInput = {
 
 export type WorkspaceCreateWithoutActivitiesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1046,6 +1077,7 @@ export type WorkspaceCreateWithoutActivitiesInput = {
 
 export type WorkspaceUncheckedCreateWithoutActivitiesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1088,6 +1120,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutActivitiesInput = {
 
 export type WorkspaceUpdateWithoutActivitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1114,6 +1147,7 @@ export type WorkspaceUpdateWithoutActivitiesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutActivitiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1140,6 +1174,7 @@ export type WorkspaceUncheckedUpdateWithoutActivitiesInput = {
 
 export type WorkspaceCreateWithoutLabelsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1166,6 +1201,7 @@ export type WorkspaceCreateWithoutLabelsInput = {
 
 export type WorkspaceUncheckedCreateWithoutLabelsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1208,6 +1244,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutLabelsInput = {
 
 export type WorkspaceUpdateWithoutLabelsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1234,6 +1271,7 @@ export type WorkspaceUpdateWithoutLabelsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutLabelsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1260,6 +1298,7 @@ export type WorkspaceUncheckedUpdateWithoutLabelsInput = {
 
 export type WorkspaceCreateWithoutCustomFieldsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1286,6 +1325,7 @@ export type WorkspaceCreateWithoutCustomFieldsInput = {
 
 export type WorkspaceUncheckedCreateWithoutCustomFieldsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1328,6 +1368,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutCustomFieldsInput = {
 
 export type WorkspaceUpdateWithoutCustomFieldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1354,6 +1395,7 @@ export type WorkspaceUpdateWithoutCustomFieldsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutCustomFieldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1380,6 +1422,7 @@ export type WorkspaceUncheckedUpdateWithoutCustomFieldsInput = {
 
 export type WorkspaceCreateWithoutIssuesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1406,6 +1449,7 @@ export type WorkspaceCreateWithoutIssuesInput = {
 
 export type WorkspaceUncheckedCreateWithoutIssuesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1448,6 +1492,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutIssuesInput = {
 
 export type WorkspaceUpdateWithoutIssuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1474,6 +1519,7 @@ export type WorkspaceUpdateWithoutIssuesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutIssuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1500,6 +1546,7 @@ export type WorkspaceUncheckedUpdateWithoutIssuesInput = {
 
 export type WorkspaceCreateWithoutNotificationsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1526,6 +1573,7 @@ export type WorkspaceCreateWithoutNotificationsInput = {
 
 export type WorkspaceUncheckedCreateWithoutNotificationsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1568,6 +1616,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutNotificationsInput = {
 
 export type WorkspaceUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1594,6 +1643,7 @@ export type WorkspaceUpdateWithoutNotificationsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutNotificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1620,6 +1670,7 @@ export type WorkspaceUncheckedUpdateWithoutNotificationsInput = {
 
 export type WorkspaceCreateWithoutNotificationPreferencesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1646,6 +1697,7 @@ export type WorkspaceCreateWithoutNotificationPreferencesInput = {
 
 export type WorkspaceUncheckedCreateWithoutNotificationPreferencesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1688,6 +1740,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutNotificationPreferencesInput = {
 
 export type WorkspaceUpdateWithoutNotificationPreferencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1714,6 +1767,7 @@ export type WorkspaceUpdateWithoutNotificationPreferencesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutNotificationPreferencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1740,6 +1794,7 @@ export type WorkspaceUncheckedUpdateWithoutNotificationPreferencesInput = {
 
 export type WorkspaceCreateWithoutAuditLogsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1766,6 +1821,7 @@ export type WorkspaceCreateWithoutAuditLogsInput = {
 
 export type WorkspaceUncheckedCreateWithoutAuditLogsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1808,6 +1864,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutAuditLogsInput = {
 
 export type WorkspaceUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1834,6 +1891,7 @@ export type WorkspaceUpdateWithoutAuditLogsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1860,6 +1918,7 @@ export type WorkspaceUncheckedUpdateWithoutAuditLogsInput = {
 
 export type WorkspaceCreateWithoutIntegrationsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -1886,6 +1945,7 @@ export type WorkspaceCreateWithoutIntegrationsInput = {
 
 export type WorkspaceUncheckedCreateWithoutIntegrationsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -1928,6 +1988,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutIntegrationsInput = {
 
 export type WorkspaceUpdateWithoutIntegrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1954,6 +2015,7 @@ export type WorkspaceUpdateWithoutIntegrationsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutIntegrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1980,6 +2042,7 @@ export type WorkspaceUncheckedUpdateWithoutIntegrationsInput = {
 
 export type WorkspaceCreateWithoutWebhooksInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2006,6 +2069,7 @@ export type WorkspaceCreateWithoutWebhooksInput = {
 
 export type WorkspaceUncheckedCreateWithoutWebhooksInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2048,6 +2112,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutWebhooksInput = {
 
 export type WorkspaceUpdateWithoutWebhooksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2074,6 +2139,7 @@ export type WorkspaceUpdateWithoutWebhooksInput = {
 
 export type WorkspaceUncheckedUpdateWithoutWebhooksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2100,6 +2166,7 @@ export type WorkspaceUncheckedUpdateWithoutWebhooksInput = {
 
 export type WorkspaceCreateWithoutProjectsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2126,6 +2193,7 @@ export type WorkspaceCreateWithoutProjectsInput = {
 
 export type WorkspaceUncheckedCreateWithoutProjectsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2168,6 +2236,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutProjectsInput = {
 
 export type WorkspaceUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2194,6 +2263,7 @@ export type WorkspaceUpdateWithoutProjectsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2220,6 +2290,7 @@ export type WorkspaceUncheckedUpdateWithoutProjectsInput = {
 
 export type WorkspaceCreateWithoutOrganizationInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2246,6 +2317,7 @@ export type WorkspaceCreateWithoutOrganizationInput = {
 
 export type WorkspaceUncheckedCreateWithoutOrganizationInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2301,6 +2373,7 @@ export type WorkspaceScalarWhereInput = {
   OR?: Prisma.WorkspaceScalarWhereInput[]
   NOT?: Prisma.WorkspaceScalarWhereInput | Prisma.WorkspaceScalarWhereInput[]
   id?: Prisma.UuidFilter<"Workspace"> | string
+  ref?: Prisma.StringFilter<"Workspace"> | string
   organizationId?: Prisma.UuidFilter<"Workspace"> | string
   name?: Prisma.StringFilter<"Workspace"> | string
   slug?: Prisma.StringFilter<"Workspace"> | string
@@ -2311,6 +2384,7 @@ export type WorkspaceScalarWhereInput = {
 
 export type WorkspaceCreateWithoutMembersInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2337,6 +2411,7 @@ export type WorkspaceCreateWithoutMembersInput = {
 
 export type WorkspaceUncheckedCreateWithoutMembersInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2379,6 +2454,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutMembersInput = {
 
 export type WorkspaceUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2405,6 +2481,7 @@ export type WorkspaceUpdateWithoutMembersInput = {
 
 export type WorkspaceUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2431,6 +2508,7 @@ export type WorkspaceUncheckedUpdateWithoutMembersInput = {
 
 export type WorkspaceCreateWithoutTeamsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2457,6 +2535,7 @@ export type WorkspaceCreateWithoutTeamsInput = {
 
 export type WorkspaceUncheckedCreateWithoutTeamsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2499,6 +2578,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutTeamsInput = {
 
 export type WorkspaceUpdateWithoutTeamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2525,6 +2605,7 @@ export type WorkspaceUpdateWithoutTeamsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutTeamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2551,6 +2632,7 @@ export type WorkspaceUncheckedUpdateWithoutTeamsInput = {
 
 export type WorkspaceCreateWithoutWorkflowsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2577,6 +2659,7 @@ export type WorkspaceCreateWithoutWorkflowsInput = {
 
 export type WorkspaceUncheckedCreateWithoutWorkflowsInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2619,6 +2702,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutWorkflowsInput = {
 
 export type WorkspaceUpdateWithoutWorkflowsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2645,6 +2729,7 @@ export type WorkspaceUpdateWithoutWorkflowsInput = {
 
 export type WorkspaceUncheckedUpdateWithoutWorkflowsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2671,6 +2756,7 @@ export type WorkspaceUncheckedUpdateWithoutWorkflowsInput = {
 
 export type WorkspaceCreateWithoutWorkflowStatusesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2697,6 +2783,7 @@ export type WorkspaceCreateWithoutWorkflowStatusesInput = {
 
 export type WorkspaceUncheckedCreateWithoutWorkflowStatusesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2739,6 +2826,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutWorkflowStatusesInput = {
 
 export type WorkspaceUpdateWithoutWorkflowStatusesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2765,6 +2853,7 @@ export type WorkspaceUpdateWithoutWorkflowStatusesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutWorkflowStatusesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2791,6 +2880,7 @@ export type WorkspaceUncheckedUpdateWithoutWorkflowStatusesInput = {
 
 export type WorkspaceCreateWithoutWorkflowSchemesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2817,6 +2907,7 @@ export type WorkspaceCreateWithoutWorkflowSchemesInput = {
 
 export type WorkspaceUncheckedCreateWithoutWorkflowSchemesInput = {
   id?: string
+  ref: string
   organizationId: string
   name: string
   slug: string
@@ -2859,6 +2950,7 @@ export type WorkspaceUpdateToOneWithWhereWithoutWorkflowSchemesInput = {
 
 export type WorkspaceUpdateWithoutWorkflowSchemesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2885,6 +2977,7 @@ export type WorkspaceUpdateWithoutWorkflowSchemesInput = {
 
 export type WorkspaceUncheckedUpdateWithoutWorkflowSchemesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2911,6 +3004,7 @@ export type WorkspaceUncheckedUpdateWithoutWorkflowSchemesInput = {
 
 export type WorkspaceCreateManyOrganizationInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   timezone?: string
@@ -2920,6 +3014,7 @@ export type WorkspaceCreateManyOrganizationInput = {
 
 export type WorkspaceUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2946,6 +3041,7 @@ export type WorkspaceUpdateWithoutOrganizationInput = {
 
 export type WorkspaceUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2972,6 +3068,7 @@ export type WorkspaceUncheckedUpdateWithoutOrganizationInput = {
 
 export type WorkspaceUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3156,6 +3253,7 @@ export type WorkspaceCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.T
 
 export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   organizationId?: boolean
   name?: boolean
   slug?: boolean
@@ -3185,6 +3283,7 @@ export type WorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type WorkspaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   organizationId?: boolean
   name?: boolean
   slug?: boolean
@@ -3196,6 +3295,7 @@ export type WorkspaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
 
 export type WorkspaceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   organizationId?: boolean
   name?: boolean
   slug?: boolean
@@ -3207,6 +3307,7 @@ export type WorkspaceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 
 export type WorkspaceSelectScalar = {
   id?: boolean
+  ref?: boolean
   organizationId?: boolean
   name?: boolean
   slug?: boolean
@@ -3215,7 +3316,7 @@ export type WorkspaceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WorkspaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "slug" | "timezone" | "createdAt" | "updatedAt", ExtArgs["result"]["workspace"]>
+export type WorkspaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "organizationId" | "name" | "slug" | "timezone" | "createdAt" | "updatedAt", ExtArgs["result"]["workspace"]>
 export type WorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Workspace$membersArgs<ExtArgs>
@@ -3268,6 +3369,7 @@ export type $WorkspacePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ref: string
     organizationId: string
     name: string
     slug: string
@@ -3716,6 +3818,7 @@ export interface Prisma__WorkspaceClient<T, Null = never, ExtArgs extends runtim
  */
 export interface WorkspaceFieldRefs {
   readonly id: Prisma.FieldRef<"Workspace", 'String'>
+  readonly ref: Prisma.FieldRef<"Workspace", 'String'>
   readonly organizationId: Prisma.FieldRef<"Workspace", 'String'>
   readonly name: Prisma.FieldRef<"Workspace", 'String'>
   readonly slug: Prisma.FieldRef<"Workspace", 'String'>

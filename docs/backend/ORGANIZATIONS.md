@@ -4,7 +4,7 @@
 
 Organizations are the top-level multi-tenant unit. Every workspace, project, and member belongs to an organization.
 
-**Base path:** `/api/v1/organizations`
+**Base path:** `/api/v1/orgs`
 
 All endpoints require authentication (session cookie).
 
@@ -15,7 +15,7 @@ All endpoints require authentication (session cookie).
 ### Create Organization
 
 ```
-POST /api/v1/organizations
+POST /api/v1/orgs
 ```
 
 **Auth:** Authenticated user  
@@ -61,7 +61,7 @@ POST /api/v1/organizations
 ### List My Organizations
 
 ```
-GET /api/v1/organizations
+GET /api/v1/orgs
 ```
 
 **Auth:** Authenticated user  
@@ -95,7 +95,7 @@ GET /api/v1/organizations
 ### Get Organization
 
 ```
-GET /api/v1/organizations/:organizationId
+GET /api/v1/orgs/:orgRef
 ```
 
 **Auth:** Authenticated user  
@@ -124,7 +124,7 @@ GET /api/v1/organizations/:organizationId
 ### Update Organization
 
 ```
-PATCH /api/v1/organizations/:organizationId
+PATCH /api/v1/orgs/:orgRef
 ```
 
 **Auth:** Authenticated user  
@@ -150,7 +150,7 @@ PATCH /api/v1/organizations/:organizationId
 ### List Organization Members
 
 ```
-GET /api/v1/organizations/:organizationId/members
+GET /api/v1/orgs/:orgRef/members
 ```
 
 **Auth:** Authenticated user  
@@ -184,7 +184,7 @@ GET /api/v1/organizations/:organizationId/members
 ### Assign Organization Role
 
 ```
-PATCH /api/v1/organizations/:organizationId/members/:userId/role
+PATCH /api/v1/orgs/:orgRef/members/:userId/role
 ```
 
 **Auth:** Authenticated user  
@@ -210,7 +210,7 @@ PATCH /api/v1/organizations/:organizationId/members/:userId/role
 ### Remove Organization Member
 
 ```
-DELETE /api/v1/organizations/:organizationId/members/:userId
+DELETE /api/v1/orgs/:orgRef/members/:userId
 ```
 
 **Auth:** Authenticated user  

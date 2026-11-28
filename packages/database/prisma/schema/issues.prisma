@@ -12,6 +12,7 @@ model Issue {
   resolution  String?       @db.VarChar(100)
 
   statusId   String  @db.Uuid
+  createdById String
   reporterId String
   assigneeId String?
 
@@ -25,6 +26,7 @@ model Issue {
   parent    Issue?         @relation("IssueHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
   children  Issue[]        @relation("IssueHierarchy")
   status    WorkflowStatus @relation(fields: [statusId, workspaceId], references: [id, workspaceId], onDelete: Restrict)
+  createdBy User           @relation("IssueCreator", fields: [createdById], references: [id], onDelete: Restrict)
   reporter  User           @relation("IssueReporter", fields: [reporterId], references: [id])
   assignee  User?          @relation("IssueAssignee", fields: [assigneeId], references: [id])
 
@@ -50,6 +52,7 @@ model Issue {
   @@index([assigneeId, statusId])
   @@index([parentId])
   @@index([reporterId])
+  @@index([createdById])
   @@index([dueDate])
   @@map("issues")
 }

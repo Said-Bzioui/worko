@@ -5,8 +5,8 @@
 Workspaces sit inside an organization and contain teams, projects, issues, and boards. A user must be an organization member before they can be added to a workspace.
 
 **Base paths:**
-- Under org: `/api/v1/organizations/:organizationId/workspaces`
-- Direct: `/api/v1/workspaces/:workspaceId`
+- Under org: `/api/v1/orgs/:orgRef/workspaces`
+- Details and members: `/api/v1/orgs/:orgRef/workspaces/:workspaceRef`
 
 All endpoints require authentication.
 
@@ -17,7 +17,7 @@ All endpoints require authentication.
 ### Create Workspace
 
 ```
-POST /api/v1/organizations/:organizationId/workspaces
+POST /api/v1/orgs/:orgRef/workspaces
 ```
 
 **Auth:** Authenticated user  
@@ -63,7 +63,7 @@ POST /api/v1/organizations/:organizationId/workspaces
 ### List Organization Workspaces
 
 ```
-GET /api/v1/organizations/:organizationId/workspaces
+GET /api/v1/orgs/:orgRef/workspaces
 ```
 
 **Auth:** Authenticated user  
@@ -96,7 +96,7 @@ Returns only workspaces the authenticated user is a **member** of.
 ### Get Workspace
 
 ```
-GET /api/v1/workspaces/:workspaceId
+GET /api/v1/orgs/:orgRef/workspaces/:workspaceRef
 ```
 
 **Auth:** Authenticated user  
@@ -124,7 +124,7 @@ GET /api/v1/workspaces/:workspaceId
 ### Update Workspace
 
 ```
-PATCH /api/v1/workspaces/:workspaceId
+PATCH /api/v1/orgs/:orgRef/workspaces/:workspaceRef
 ```
 
 **Auth:** Authenticated user  
@@ -146,7 +146,7 @@ PATCH /api/v1/workspaces/:workspaceId
 ### List Workspace Members
 
 ```
-GET /api/v1/workspaces/:workspaceId/members
+GET /api/v1/orgs/:orgRef/workspaces/:workspaceRef/members
 ```
 
 **Auth:** Authenticated user  
@@ -180,7 +180,7 @@ GET /api/v1/workspaces/:workspaceId/members
 ### Add Workspace Member
 
 ```
-POST /api/v1/workspaces/:workspaceId/members
+POST /api/v1/orgs/:orgRef/workspaces/:workspaceRef/members
 ```
 
 **Auth:** Authenticated user  
@@ -205,7 +205,7 @@ POST /api/v1/workspaces/:workspaceId/members
 ### Update Workspace Member Role
 
 ```
-PATCH /api/v1/workspaces/:workspaceId/members/:userId/role
+PATCH /api/v1/orgs/:orgRef/workspaces/:workspaceRef/members/:userId/role
 ```
 
 **Auth:** Authenticated user  
@@ -231,7 +231,7 @@ PATCH /api/v1/workspaces/:workspaceId/members/:userId/role
 ### Remove Workspace Member
 
 ```
-DELETE /api/v1/workspaces/:workspaceId/members/:userId
+DELETE /api/v1/orgs/:orgRef/workspaces/:workspaceRef/members/:userId
 ```
 
 **Auth:** Authenticated user  
@@ -260,7 +260,7 @@ DELETE /api/v1/workspaces/:workspaceId/members/:userId
 2. `WorkspaceMemberGuard` verifies:
    - The workspace exists.
    - The authenticated user is a member of the workspace.
-3. When both `:organizationId` and `:workspaceId` are present, the workspace's `organizationId` is verified to match the URL's `:organizationId` — preventing cross-org workspace access.
+3. When both `:orgRef` and `:workspaceRef` are present, the workspace's `organizationId` is verified to match the URL's `:orgRef` — preventing cross-org workspace access.
 4. A user removed from an organization loses access to all its workspaces.
 
 > [!CAUTION]

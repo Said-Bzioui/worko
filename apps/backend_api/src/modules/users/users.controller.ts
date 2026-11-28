@@ -1,57 +1,34 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards, Version } from '@nestjs/common';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import type { User } from '@said-bzioui/database';
-import { CreateUserDto } from './dto/create-user.dto.js';
+import { Body, Controller, Get, Patch, UseGuards, Version } from '@nestjs/common';
+import { ApiCookieAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { AuthGuard } from '../../lib/better-auth/auth.guard.js';
+import type { AuthenticatedUser } from '../../lib/better-auth/auth.types.js';
+import { CurrentUser } from '../../lib/better-auth/current-user.decorator.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UsersService } from './users.service.js';
-import { RoleGuard } from '../../guards/role.guard.js';
+
 @ApiTags('users')
+@ApiCookieAuth('better-auth.session_token')
 @Controller('users')
+@UseGuards(AuthGuard)
 export class UsersController {
-  constructor(private readonly usersService: UsersService) { }
+  constructor(private readonly usersService: UsersService) {}
 
-  @Post()
+  @Get('me')
   @Version('1')
-  @ApiOperation({ summary: 'Create a new user' })
-  @ApiCreatedResponse({ description: 'User created successfully' })
-  createUser(@Body() dto: CreateUserDto): Promise<User> {
-    return this.usersService.createUser(dto);
+  @ApiOperation({ summary: 'Get the authenticated user profile' })
+  @ApiOkResponse({ description: 'Authenticated user profile retrieved' })
+  getCurrentUser(@CurrentUser() user: AuthenticatedUser) {
+    return this.usersService.getUserById(user.id);
   }
 
-  @Get()
+  @Patch('me')
   @Version('1')
-  @ApiOperation({ summary: 'List all users' })
-  @ApiOkResponse({ description: 'Users retrieved successfully' })
-  findAll() {
-    return this.usersService.findAllUsers();
-    // return [
-    //   { id: '1', name: 'Said', email: 'said@example.test' },
-    //   { id: '2', name: 'Ahmed', email: 'ahmed@example.test' },
-    // ];
+  @ApiOperation({ summary: 'Update the authenticated user profile' })
+  @ApiOkResponse({ description: 'Authenticated user profile updated' })
+  updateCurrentUser(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: UpdateUserDto,
+  ) {
+    return this.usersService.updateUser(user.id, dto);
   }
-
-  @Get(':id')
-  @Version('1')
-  @ApiOperation({ summary: 'Get user by ID' })
-  @ApiOkResponse({ description: 'User retrieved successfully' })
-  getUserById(@Param('id') id: string): Promise<User> {
-    return this.usersService.getUserById(id);
-  }
-
-  @Patch(':id')
-  @Version('1')
-  @ApiOperation({ summary: 'Update user profile' })
-  @ApiOkResponse({ description: 'User updated successfully' })
-  updateUser(@Param('id') id: string, @Body() dto: UpdateUserDto): Promise<User> {
-    return this.usersService.updateUser(id, dto);
-  }
-
-  @Delete(':id')
-  @Version('1')
-  @ApiOperation({ summary: 'Delete user by ID' })
-  @ApiOkResponse({ description: 'User deleted successfully' })
-  @UseGuards(RoleGuard)
-  deleteUser(@Param('id') id: string): Promise<User> {
-    return this.usersService.deleteUser(id);
-  }
-} 
+}

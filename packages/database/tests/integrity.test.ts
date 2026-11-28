@@ -6,6 +6,7 @@ import { createPrismaClient, Pool } from '../src/index.js';
 const prisma = createPrismaClient(process.env.DATABASE_URL);
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const runId = Date.now().toString(36);
+const ref = (prefix: string) => `${prefix}${randomUUID().replaceAll('-', '')}`;
 
 // Track created IDs for clean teardown in reverse dependency order
 const created = {
@@ -88,19 +89,19 @@ describe('WORKO Database Integrity & Constraints', () => {
     created.userIds.push(userId);
 
     const org = await prisma.organization.create({
-      data: { name: 'Audit Org', slug: `audit-org-${runId}` },
+      data: { ref: ref('org_'), name: 'Audit Org', slug: `audit-org-${runId}` },
     });
     orgId = org.id;
     created.orgIds.push(orgId);
 
     const wsA = await prisma.workspace.create({
-      data: { organizationId: orgId, name: 'Workspace A', slug: 'ws-a' },
+      data: { ref: ref('ws_'), organizationId: orgId, name: 'Workspace A', slug: 'ws-a' },
     });
     wsAId = wsA.id;
     created.workspaceIds.push(wsAId);
 
     const wsB = await prisma.workspace.create({
-      data: { organizationId: orgId, name: 'Workspace B', slug: 'ws-b' },
+      data: { ref: ref('ws_'), organizationId: orgId, name: 'Workspace B', slug: 'ws-b' },
     });
     wsBId = wsB.id;
     created.workspaceIds.push(wsBId);
@@ -108,7 +109,7 @@ describe('WORKO Database Integrity & Constraints', () => {
     // Duplicate workspace slug in same org must fail
     await assert.rejects(
       () => prisma.workspace.create({
-        data: { organizationId: orgId, name: 'Dup WS', slug: 'ws-a' },
+        data: { ref: ref('ws_'), organizationId: orgId, name: 'Dup WS', slug: 'ws-a' },
       }),
     );
   });
@@ -139,21 +140,26 @@ describe('WORKO Database Integrity & Constraints', () => {
 
   it('3. creates Projects and enforces unique key per workspace', async () => {
     const projA = await prisma.project.create({
-      data: { workspaceId: wsAId, name: 'Project Alpha', key: 'WRK', status: 'ACTIVE' },
+      data: { ref: ref('prj_'), workspaceId: wsAId, name: 'Project Alpha', key: 'WRK', status: 'ACTIVE' },
     });
+    assert.match(projA.ref, /^prj_[0-9a-f]{32}$/);
+    await assert.rejects(() => prisma.project.update({
+      where: { id: projA.id },
+      data: { ref: ref('prj_') },
+    }));
     projectAId = projA.id;
     created.projectIds.push(projectAId);
 
     // Duplicate key in same workspace must fail
     await assert.rejects(
       () => prisma.project.create({
-        data: { workspaceId: wsAId, name: 'Project Dup', key: 'WRK' },
+        data: { ref: ref('prj_'), workspaceId: wsAId, name: 'Project Dup', key: 'WRK' },
       }),
     );
 
     // Same key in different workspace is allowed
     const projB = await prisma.project.create({
-      data: { workspaceId: wsBId, name: 'Project Beta', key: 'WRK', status: 'ACTIVE' },
+      data: { ref: ref('prj_'), workspaceId: wsBId, name: 'Project Beta', key: 'WRK', status: 'ACTIVE' },
     });
     projectBId = projB.id;
     created.projectIds.push(projectBId);
@@ -317,7 +323,7 @@ describe('WORKO Database Integrity & Constraints', () => {
 
   it('8. prevents cross-tenant relationships via composite foreign keys', async () => {
     const teamB = await prisma.team.create({
-      data: { workspaceId: wsBId, name: 'Team B', key: 'TB' },
+      data: { ref: ref('team_'), workspaceId: wsBId, name: 'Team B', key: 'TB' },
     });
     created.teamIds.push(teamB.id);
 

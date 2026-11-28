@@ -73,6 +73,7 @@ enum IssueLinkType {
   DUPLICATES
   IS_DUPLICATED_BY
   DEPENDS_ON
+  CLONES
 }
 
 enum CustomFieldType {

@@ -49,6 +49,7 @@ export type IssueMinAggregateOutputType = {
   priority: $Enums.IssuePriority | null
   resolution: string | null
   statusId: string | null
+  createdById: string | null
   reporterId: string | null
   assigneeId: string | null
   storyPoints: runtime.Decimal | null
@@ -71,6 +72,7 @@ export type IssueMaxAggregateOutputType = {
   priority: $Enums.IssuePriority | null
   resolution: string | null
   statusId: string | null
+  createdById: string | null
   reporterId: string | null
   assigneeId: string | null
   storyPoints: runtime.Decimal | null
@@ -94,6 +96,7 @@ export type IssueCountAggregateOutputType = {
   priority: number
   resolution: number
   statusId: number
+  createdById: number
   reporterId: number
   assigneeId: number
   storyPoints: number
@@ -130,6 +133,7 @@ export type IssueMinAggregateInputType = {
   priority?: true
   resolution?: true
   statusId?: true
+  createdById?: true
   reporterId?: true
   assigneeId?: true
   storyPoints?: true
@@ -152,6 +156,7 @@ export type IssueMaxAggregateInputType = {
   priority?: true
   resolution?: true
   statusId?: true
+  createdById?: true
   reporterId?: true
   assigneeId?: true
   storyPoints?: true
@@ -175,6 +180,7 @@ export type IssueCountAggregateInputType = {
   priority?: true
   resolution?: true
   statusId?: true
+  createdById?: true
   reporterId?: true
   assigneeId?: true
   storyPoints?: true
@@ -285,6 +291,7 @@ export type IssueGroupByOutputType = {
   priority: $Enums.IssuePriority
   resolution: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId: string | null
   storyPoints: runtime.Decimal | null
@@ -331,6 +338,7 @@ export type IssueWhereInput = {
   priority?: Prisma.EnumIssuePriorityFilter<"Issue"> | $Enums.IssuePriority
   resolution?: Prisma.StringNullableFilter<"Issue"> | string | null
   statusId?: Prisma.UuidFilter<"Issue"> | string
+  createdById?: Prisma.StringFilter<"Issue"> | string
   reporterId?: Prisma.StringFilter<"Issue"> | string
   assigneeId?: Prisma.StringNullableFilter<"Issue"> | string | null
   storyPoints?: Prisma.DecimalNullableFilter<"Issue"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -345,6 +353,7 @@ export type IssueWhereInput = {
   parent?: Prisma.XOR<Prisma.IssueNullableScalarRelationFilter, Prisma.IssueWhereInput> | null
   children?: Prisma.IssueListRelationFilter
   status?: Prisma.XOR<Prisma.WorkflowStatusScalarRelationFilter, Prisma.WorkflowStatusWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   reporter?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignee?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   sourceLinks?: Prisma.IssueLinkListRelationFilter
@@ -371,6 +380,7 @@ export type IssueOrderByWithRelationInput = {
   priority?: Prisma.SortOrder
   resolution?: Prisma.SortOrderInput | Prisma.SortOrder
   statusId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   reporterId?: Prisma.SortOrder
   assigneeId?: Prisma.SortOrderInput | Prisma.SortOrder
   storyPoints?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -385,6 +395,7 @@ export type IssueOrderByWithRelationInput = {
   parent?: Prisma.IssueOrderByWithRelationInput
   children?: Prisma.IssueOrderByRelationAggregateInput
   status?: Prisma.WorkflowStatusOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
   reporter?: Prisma.UserOrderByWithRelationInput
   assignee?: Prisma.UserOrderByWithRelationInput
   sourceLinks?: Prisma.IssueLinkOrderByRelationAggregateInput
@@ -415,6 +426,7 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   priority?: Prisma.EnumIssuePriorityFilter<"Issue"> | $Enums.IssuePriority
   resolution?: Prisma.StringNullableFilter<"Issue"> | string | null
   statusId?: Prisma.UuidFilter<"Issue"> | string
+  createdById?: Prisma.StringFilter<"Issue"> | string
   reporterId?: Prisma.StringFilter<"Issue"> | string
   assigneeId?: Prisma.StringNullableFilter<"Issue"> | string | null
   storyPoints?: Prisma.DecimalNullableFilter<"Issue"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -429,6 +441,7 @@ export type IssueWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.XOR<Prisma.IssueNullableScalarRelationFilter, Prisma.IssueWhereInput> | null
   children?: Prisma.IssueListRelationFilter
   status?: Prisma.XOR<Prisma.WorkflowStatusScalarRelationFilter, Prisma.WorkflowStatusWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   reporter?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignee?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   sourceLinks?: Prisma.IssueLinkListRelationFilter
@@ -455,6 +468,7 @@ export type IssueOrderByWithAggregationInput = {
   priority?: Prisma.SortOrder
   resolution?: Prisma.SortOrderInput | Prisma.SortOrder
   statusId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   reporterId?: Prisma.SortOrder
   assigneeId?: Prisma.SortOrderInput | Prisma.SortOrder
   storyPoints?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -486,6 +500,7 @@ export type IssueScalarWhereWithAggregatesInput = {
   priority?: Prisma.EnumIssuePriorityWithAggregatesFilter<"Issue"> | $Enums.IssuePriority
   resolution?: Prisma.StringNullableWithAggregatesFilter<"Issue"> | string | null
   statusId?: Prisma.UuidWithAggregatesFilter<"Issue"> | string
+  createdById?: Prisma.StringWithAggregatesFilter<"Issue"> | string
   reporterId?: Prisma.StringWithAggregatesFilter<"Issue"> | string
   assigneeId?: Prisma.StringNullableWithAggregatesFilter<"Issue"> | string | null
   storyPoints?: Prisma.DecimalNullableWithAggregatesFilter<"Issue"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -517,6 +532,7 @@ export type IssueCreateInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -543,6 +559,7 @@ export type IssueUncheckedCreateInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -585,6 +602,7 @@ export type IssueUpdateInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -611,6 +629,7 @@ export type IssueUncheckedUpdateInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -645,6 +664,7 @@ export type IssueCreateManyInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -685,6 +705,7 @@ export type IssueUncheckedUpdateManyInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -733,6 +754,7 @@ export type IssueCountOrderByAggregateInput = {
   priority?: Prisma.SortOrder
   resolution?: Prisma.SortOrder
   statusId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   reporterId?: Prisma.SortOrder
   assigneeId?: Prisma.SortOrder
   storyPoints?: Prisma.SortOrder
@@ -761,6 +783,7 @@ export type IssueMaxOrderByAggregateInput = {
   priority?: Prisma.SortOrder
   resolution?: Prisma.SortOrder
   statusId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   reporterId?: Prisma.SortOrder
   assigneeId?: Prisma.SortOrder
   storyPoints?: Prisma.SortOrder
@@ -783,6 +806,7 @@ export type IssueMinOrderByAggregateInput = {
   priority?: Prisma.SortOrder
   resolution?: Prisma.SortOrder
   statusId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
   reporterId?: Prisma.SortOrder
   assigneeId?: Prisma.SortOrder
   storyPoints?: Prisma.SortOrder
@@ -884,6 +908,13 @@ export type IssueUpdateOneRequiredWithoutCustomValuesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.IssueUpdateToOneWithWhereWithoutCustomValuesInput, Prisma.IssueUpdateWithoutCustomValuesInput>, Prisma.IssueUncheckedUpdateWithoutCustomValuesInput>
 }
 
+export type IssueCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput> | Prisma.IssueCreateWithoutCreatedByInput[] | Prisma.IssueUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutCreatedByInput | Prisma.IssueCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.IssueCreateManyCreatedByInputEnvelope
+  connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+}
+
 export type IssueCreateNestedManyWithoutReporterInput = {
   create?: Prisma.XOR<Prisma.IssueCreateWithoutReporterInput, Prisma.IssueUncheckedCreateWithoutReporterInput> | Prisma.IssueCreateWithoutReporterInput[] | Prisma.IssueUncheckedCreateWithoutReporterInput[]
   connectOrCreate?: Prisma.IssueCreateOrConnectWithoutReporterInput | Prisma.IssueCreateOrConnectWithoutReporterInput[]
@@ -895,6 +926,13 @@ export type IssueCreateNestedManyWithoutAssigneeInput = {
   create?: Prisma.XOR<Prisma.IssueCreateWithoutAssigneeInput, Prisma.IssueUncheckedCreateWithoutAssigneeInput> | Prisma.IssueCreateWithoutAssigneeInput[] | Prisma.IssueUncheckedCreateWithoutAssigneeInput[]
   connectOrCreate?: Prisma.IssueCreateOrConnectWithoutAssigneeInput | Prisma.IssueCreateOrConnectWithoutAssigneeInput[]
   createMany?: Prisma.IssueCreateManyAssigneeInputEnvelope
+  connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+}
+
+export type IssueUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput> | Prisma.IssueCreateWithoutCreatedByInput[] | Prisma.IssueUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutCreatedByInput | Prisma.IssueCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.IssueCreateManyCreatedByInputEnvelope
   connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
 }
 
@@ -910,6 +948,20 @@ export type IssueUncheckedCreateNestedManyWithoutAssigneeInput = {
   connectOrCreate?: Prisma.IssueCreateOrConnectWithoutAssigneeInput | Prisma.IssueCreateOrConnectWithoutAssigneeInput[]
   createMany?: Prisma.IssueCreateManyAssigneeInputEnvelope
   connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+}
+
+export type IssueUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput> | Prisma.IssueCreateWithoutCreatedByInput[] | Prisma.IssueUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutCreatedByInput | Prisma.IssueCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.IssueUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.IssueUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.IssueCreateManyCreatedByInputEnvelope
+  set?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  disconnect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  delete?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  update?: Prisma.IssueUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.IssueUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.IssueUpdateManyWithWhereWithoutCreatedByInput | Prisma.IssueUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.IssueScalarWhereInput | Prisma.IssueScalarWhereInput[]
 }
 
 export type IssueUpdateManyWithoutReporterNestedInput = {
@@ -937,6 +989,20 @@ export type IssueUpdateManyWithoutAssigneeNestedInput = {
   connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
   update?: Prisma.IssueUpdateWithWhereUniqueWithoutAssigneeInput | Prisma.IssueUpdateWithWhereUniqueWithoutAssigneeInput[]
   updateMany?: Prisma.IssueUpdateManyWithWhereWithoutAssigneeInput | Prisma.IssueUpdateManyWithWhereWithoutAssigneeInput[]
+  deleteMany?: Prisma.IssueScalarWhereInput | Prisma.IssueScalarWhereInput[]
+}
+
+export type IssueUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput> | Prisma.IssueCreateWithoutCreatedByInput[] | Prisma.IssueUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.IssueCreateOrConnectWithoutCreatedByInput | Prisma.IssueCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.IssueUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.IssueUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.IssueCreateManyCreatedByInputEnvelope
+  set?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  disconnect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  delete?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  connect?: Prisma.IssueWhereUniqueInput | Prisma.IssueWhereUniqueInput[]
+  update?: Prisma.IssueUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.IssueUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.IssueUpdateManyWithWhereWithoutCreatedByInput | Prisma.IssueUpdateManyWithWhereWithoutCreatedByInput[]
   deleteMany?: Prisma.IssueScalarWhereInput | Prisma.IssueScalarWhereInput[]
 }
 
@@ -1244,6 +1310,7 @@ export type IssueCreateWithoutSprintIssuesInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -1269,6 +1336,7 @@ export type IssueUncheckedCreateWithoutSprintIssuesInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1326,6 +1394,7 @@ export type IssueUpdateWithoutSprintIssuesInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -1351,6 +1420,7 @@ export type IssueUncheckedUpdateWithoutSprintIssuesInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1392,6 +1462,7 @@ export type IssueCreateWithoutCommentsInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -1417,6 +1488,7 @@ export type IssueUncheckedCreateWithoutCommentsInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1474,6 +1546,7 @@ export type IssueUpdateWithoutCommentsInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -1499,6 +1572,7 @@ export type IssueUncheckedUpdateWithoutCommentsInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1540,6 +1614,7 @@ export type IssueCreateWithoutAttachmentsInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -1565,6 +1640,7 @@ export type IssueUncheckedCreateWithoutAttachmentsInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1622,6 +1698,7 @@ export type IssueUpdateWithoutAttachmentsInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -1647,6 +1724,7 @@ export type IssueUncheckedUpdateWithoutAttachmentsInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1688,6 +1766,7 @@ export type IssueCreateWithoutHistoryInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -1713,6 +1792,7 @@ export type IssueUncheckedCreateWithoutHistoryInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1770,6 +1850,7 @@ export type IssueUpdateWithoutHistoryInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -1795,6 +1876,7 @@ export type IssueUncheckedUpdateWithoutHistoryInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1836,6 +1918,7 @@ export type IssueCreateWithoutLabelsInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -1861,6 +1944,7 @@ export type IssueUncheckedCreateWithoutLabelsInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1918,6 +2002,7 @@ export type IssueUpdateWithoutLabelsInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -1943,6 +2028,7 @@ export type IssueUncheckedUpdateWithoutLabelsInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1984,6 +2070,7 @@ export type IssueCreateWithoutCustomValuesInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -2009,6 +2096,7 @@ export type IssueUncheckedCreateWithoutCustomValuesInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2066,6 +2154,7 @@ export type IssueUpdateWithoutCustomValuesInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -2091,6 +2180,7 @@ export type IssueUncheckedUpdateWithoutCustomValuesInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2110,6 +2200,84 @@ export type IssueUncheckedUpdateWithoutCustomValuesInput = {
   history?: Prisma.IssueHistoryUncheckedUpdateManyWithoutIssueNestedInput
   sprintIssues?: Prisma.SprintIssueUncheckedUpdateManyWithoutIssueNestedInput
   transitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutIssueNestedInput
+}
+
+export type IssueCreateWithoutCreatedByInput = {
+  id?: string
+  issueNumber: number
+  title: string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type: $Enums.IssueType
+  priority?: $Enums.IssuePriority
+  resolution?: string | null
+  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  workspace: Prisma.WorkspaceCreateNestedOneWithoutIssuesInput
+  project: Prisma.ProjectCreateNestedOneWithoutIssuesInput
+  parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
+  children?: Prisma.IssueCreateNestedManyWithoutParentInput
+  status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
+  sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
+  targetLinks?: Prisma.IssueLinkCreateNestedManyWithoutTargetIssueInput
+  watchers?: Prisma.IssueWatcherCreateNestedManyWithoutIssueInput
+  labels?: Prisma.IssueLabelCreateNestedManyWithoutIssueInput
+  comments?: Prisma.CommentCreateNestedManyWithoutIssueInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutIssueInput
+  history?: Prisma.IssueHistoryCreateNestedManyWithoutIssueInput
+  sprintIssues?: Prisma.SprintIssueCreateNestedManyWithoutIssueInput
+  customValues?: Prisma.IssueCustomFieldValueCreateNestedManyWithoutIssueInput
+  transitionLogs?: Prisma.WorkflowTransitionLogCreateNestedManyWithoutIssueInput
+}
+
+export type IssueUncheckedCreateWithoutCreatedByInput = {
+  id?: string
+  workspaceId: string
+  projectId: string
+  parentId?: string | null
+  issueNumber: number
+  title: string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type: $Enums.IssueType
+  priority?: $Enums.IssuePriority
+  resolution?: string | null
+  statusId: string
+  reporterId: string
+  assigneeId?: string | null
+  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  children?: Prisma.IssueUncheckedCreateNestedManyWithoutParentInput
+  sourceLinks?: Prisma.IssueLinkUncheckedCreateNestedManyWithoutSourceIssueInput
+  targetLinks?: Prisma.IssueLinkUncheckedCreateNestedManyWithoutTargetIssueInput
+  watchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutIssueInput
+  labels?: Prisma.IssueLabelUncheckedCreateNestedManyWithoutIssueInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutIssueInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutIssueInput
+  history?: Prisma.IssueHistoryUncheckedCreateNestedManyWithoutIssueInput
+  sprintIssues?: Prisma.SprintIssueUncheckedCreateNestedManyWithoutIssueInput
+  customValues?: Prisma.IssueCustomFieldValueUncheckedCreateNestedManyWithoutIssueInput
+  transitionLogs?: Prisma.WorkflowTransitionLogUncheckedCreateNestedManyWithoutIssueInput
+}
+
+export type IssueCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.IssueWhereUniqueInput
+  create: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput>
+}
+
+export type IssueCreateManyCreatedByInputEnvelope = {
+  data: Prisma.IssueCreateManyCreatedByInput | Prisma.IssueCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
 }
 
 export type IssueCreateWithoutReporterInput = {
@@ -2132,6 +2300,7 @@ export type IssueCreateWithoutReporterInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
   targetLinks?: Prisma.IssueLinkCreateNestedManyWithoutTargetIssueInput
@@ -2157,6 +2326,7 @@ export type IssueUncheckedCreateWithoutReporterInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Date | string | null
@@ -2208,6 +2378,7 @@ export type IssueCreateWithoutAssigneeInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
   targetLinks?: Prisma.IssueLinkCreateNestedManyWithoutTargetIssueInput
@@ -2233,6 +2404,7 @@ export type IssueUncheckedCreateWithoutAssigneeInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Date | string | null
@@ -2264,20 +2436,20 @@ export type IssueCreateManyAssigneeInputEnvelope = {
   skipDuplicates?: boolean
 }
 
-export type IssueUpsertWithWhereUniqueWithoutReporterInput = {
+export type IssueUpsertWithWhereUniqueWithoutCreatedByInput = {
   where: Prisma.IssueWhereUniqueInput
-  update: Prisma.XOR<Prisma.IssueUpdateWithoutReporterInput, Prisma.IssueUncheckedUpdateWithoutReporterInput>
-  create: Prisma.XOR<Prisma.IssueCreateWithoutReporterInput, Prisma.IssueUncheckedCreateWithoutReporterInput>
+  update: Prisma.XOR<Prisma.IssueUpdateWithoutCreatedByInput, Prisma.IssueUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.IssueCreateWithoutCreatedByInput, Prisma.IssueUncheckedCreateWithoutCreatedByInput>
 }
 
-export type IssueUpdateWithWhereUniqueWithoutReporterInput = {
+export type IssueUpdateWithWhereUniqueWithoutCreatedByInput = {
   where: Prisma.IssueWhereUniqueInput
-  data: Prisma.XOR<Prisma.IssueUpdateWithoutReporterInput, Prisma.IssueUncheckedUpdateWithoutReporterInput>
+  data: Prisma.XOR<Prisma.IssueUpdateWithoutCreatedByInput, Prisma.IssueUncheckedUpdateWithoutCreatedByInput>
 }
 
-export type IssueUpdateManyWithWhereWithoutReporterInput = {
+export type IssueUpdateManyWithWhereWithoutCreatedByInput = {
   where: Prisma.IssueScalarWhereInput
-  data: Prisma.XOR<Prisma.IssueUpdateManyMutationInput, Prisma.IssueUncheckedUpdateManyWithoutReporterInput>
+  data: Prisma.XOR<Prisma.IssueUpdateManyMutationInput, Prisma.IssueUncheckedUpdateManyWithoutCreatedByInput>
 }
 
 export type IssueScalarWhereInput = {
@@ -2295,6 +2467,7 @@ export type IssueScalarWhereInput = {
   priority?: Prisma.EnumIssuePriorityFilter<"Issue"> | $Enums.IssuePriority
   resolution?: Prisma.StringNullableFilter<"Issue"> | string | null
   statusId?: Prisma.UuidFilter<"Issue"> | string
+  createdById?: Prisma.StringFilter<"Issue"> | string
   reporterId?: Prisma.StringFilter<"Issue"> | string
   assigneeId?: Prisma.StringNullableFilter<"Issue"> | string | null
   storyPoints?: Prisma.DecimalNullableFilter<"Issue"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2304,6 +2477,22 @@ export type IssueScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Issue"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Issue"> | Date | string | null
+}
+
+export type IssueUpsertWithWhereUniqueWithoutReporterInput = {
+  where: Prisma.IssueWhereUniqueInput
+  update: Prisma.XOR<Prisma.IssueUpdateWithoutReporterInput, Prisma.IssueUncheckedUpdateWithoutReporterInput>
+  create: Prisma.XOR<Prisma.IssueCreateWithoutReporterInput, Prisma.IssueUncheckedCreateWithoutReporterInput>
+}
+
+export type IssueUpdateWithWhereUniqueWithoutReporterInput = {
+  where: Prisma.IssueWhereUniqueInput
+  data: Prisma.XOR<Prisma.IssueUpdateWithoutReporterInput, Prisma.IssueUncheckedUpdateWithoutReporterInput>
+}
+
+export type IssueUpdateManyWithWhereWithoutReporterInput = {
+  where: Prisma.IssueScalarWhereInput
+  data: Prisma.XOR<Prisma.IssueUpdateManyMutationInput, Prisma.IssueUncheckedUpdateManyWithoutReporterInput>
 }
 
 export type IssueUpsertWithWhereUniqueWithoutAssigneeInput = {
@@ -2341,6 +2530,7 @@ export type IssueCreateWithoutChildrenInput = {
   project: Prisma.ProjectCreateNestedOneWithoutIssuesInput
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -2367,6 +2557,7 @@ export type IssueUncheckedCreateWithoutChildrenInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2412,6 +2603,7 @@ export type IssueCreateWithoutParentInput = {
   project: Prisma.ProjectCreateNestedOneWithoutIssuesInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -2437,6 +2629,7 @@ export type IssueUncheckedCreateWithoutParentInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2499,6 +2692,7 @@ export type IssueUpdateWithoutChildrenInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutIssuesNestedInput
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -2525,6 +2719,7 @@ export type IssueUncheckedUpdateWithoutChildrenInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2582,6 +2777,7 @@ export type IssueCreateWithoutSourceLinksInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   targetLinks?: Prisma.IssueLinkCreateNestedManyWithoutTargetIssueInput
@@ -2607,6 +2803,7 @@ export type IssueUncheckedCreateWithoutSourceLinksInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2653,6 +2850,7 @@ export type IssueCreateWithoutTargetLinksInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -2678,6 +2876,7 @@ export type IssueUncheckedCreateWithoutTargetLinksInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2735,6 +2934,7 @@ export type IssueUpdateWithoutSourceLinksInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   targetLinks?: Prisma.IssueLinkUpdateManyWithoutTargetIssueNestedInput
@@ -2760,6 +2960,7 @@ export type IssueUncheckedUpdateWithoutSourceLinksInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2812,6 +3013,7 @@ export type IssueUpdateWithoutTargetLinksInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -2837,6 +3039,7 @@ export type IssueUncheckedUpdateWithoutTargetLinksInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2878,6 +3081,7 @@ export type IssueCreateWithoutWatchersInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -2903,6 +3107,7 @@ export type IssueUncheckedCreateWithoutWatchersInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2960,6 +3165,7 @@ export type IssueUpdateWithoutWatchersInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -2985,6 +3191,7 @@ export type IssueUncheckedUpdateWithoutWatchersInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3025,6 +3232,7 @@ export type IssueCreateWithoutProjectInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -3049,6 +3257,7 @@ export type IssueUncheckedCreateWithoutProjectInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3116,6 +3325,7 @@ export type IssueCreateWithoutWorkspaceInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -3141,6 +3351,7 @@ export type IssueUncheckedCreateWithoutWorkspaceInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3208,6 +3419,7 @@ export type IssueCreateWithoutStatusInput = {
   project: Prisma.ProjectCreateNestedOneWithoutIssuesInput
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -3232,6 +3444,7 @@ export type IssueUncheckedCreateWithoutStatusInput = {
   type: $Enums.IssueType
   priority?: $Enums.IssuePriority
   resolution?: string | null
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3300,6 +3513,7 @@ export type IssueCreateWithoutTransitionLogsInput = {
   parent?: Prisma.IssueCreateNestedOneWithoutChildrenInput
   children?: Prisma.IssueCreateNestedManyWithoutParentInput
   status: Prisma.WorkflowStatusCreateNestedOneWithoutIssuesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedIssuesInput
   reporter: Prisma.UserCreateNestedOneWithoutReportedIssuesInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedIssuesInput
   sourceLinks?: Prisma.IssueLinkCreateNestedManyWithoutSourceIssueInput
@@ -3325,6 +3539,7 @@ export type IssueUncheckedCreateWithoutTransitionLogsInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3382,6 +3597,7 @@ export type IssueUpdateWithoutTransitionLogsInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -3396,6 +3612,143 @@ export type IssueUpdateWithoutTransitionLogsInput = {
 }
 
 export type IssueUncheckedUpdateWithoutTransitionLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issueNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumIssueTypeFieldUpdateOperationsInput | $Enums.IssueType
+  priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
+  resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  reporterId?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  position?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.IssueUncheckedUpdateManyWithoutParentNestedInput
+  sourceLinks?: Prisma.IssueLinkUncheckedUpdateManyWithoutSourceIssueNestedInput
+  targetLinks?: Prisma.IssueLinkUncheckedUpdateManyWithoutTargetIssueNestedInput
+  watchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutIssueNestedInput
+  labels?: Prisma.IssueLabelUncheckedUpdateManyWithoutIssueNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutIssueNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutIssueNestedInput
+  history?: Prisma.IssueHistoryUncheckedUpdateManyWithoutIssueNestedInput
+  sprintIssues?: Prisma.SprintIssueUncheckedUpdateManyWithoutIssueNestedInput
+  customValues?: Prisma.IssueCustomFieldValueUncheckedUpdateManyWithoutIssueNestedInput
+}
+
+export type IssueCreateManyCreatedByInput = {
+  id?: string
+  workspaceId: string
+  projectId: string
+  parentId?: string | null
+  issueNumber: number
+  title: string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type: $Enums.IssueType
+  priority?: $Enums.IssuePriority
+  resolution?: string | null
+  statusId: string
+  reporterId: string
+  assigneeId?: string | null
+  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type IssueCreateManyReporterInput = {
+  id?: string
+  workspaceId: string
+  projectId: string
+  parentId?: string | null
+  issueNumber: number
+  title: string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type: $Enums.IssueType
+  priority?: $Enums.IssuePriority
+  resolution?: string | null
+  statusId: string
+  createdById: string
+  assigneeId?: string | null
+  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type IssueCreateManyAssigneeInput = {
+  id?: string
+  workspaceId: string
+  projectId: string
+  parentId?: string | null
+  issueNumber: number
+  title: string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type: $Enums.IssueType
+  priority?: $Enums.IssuePriority
+  resolution?: string | null
+  statusId: string
+  createdById: string
+  reporterId: string
+  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Date | string | null
+  dueDate?: Date | string | null
+  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type IssueUpdateWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  issueNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  type?: Prisma.EnumIssueTypeFieldUpdateOperationsInput | $Enums.IssueType
+  priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
+  resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  position?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutIssuesNestedInput
+  project?: Prisma.ProjectUpdateOneRequiredWithoutIssuesNestedInput
+  parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.IssueUpdateManyWithoutParentNestedInput
+  status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
+  sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
+  targetLinks?: Prisma.IssueLinkUpdateManyWithoutTargetIssueNestedInput
+  watchers?: Prisma.IssueWatcherUpdateManyWithoutIssueNestedInput
+  labels?: Prisma.IssueLabelUpdateManyWithoutIssueNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutIssueNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutIssueNestedInput
+  history?: Prisma.IssueHistoryUpdateManyWithoutIssueNestedInput
+  sprintIssues?: Prisma.SprintIssueUpdateManyWithoutIssueNestedInput
+  customValues?: Prisma.IssueCustomFieldValueUpdateManyWithoutIssueNestedInput
+  transitionLogs?: Prisma.WorkflowTransitionLogUpdateManyWithoutIssueNestedInput
+}
+
+export type IssueUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3426,50 +3779,30 @@ export type IssueUncheckedUpdateWithoutTransitionLogsInput = {
   history?: Prisma.IssueHistoryUncheckedUpdateManyWithoutIssueNestedInput
   sprintIssues?: Prisma.SprintIssueUncheckedUpdateManyWithoutIssueNestedInput
   customValues?: Prisma.IssueCustomFieldValueUncheckedUpdateManyWithoutIssueNestedInput
+  transitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutIssueNestedInput
 }
 
-export type IssueCreateManyReporterInput = {
-  id?: string
-  workspaceId: string
-  projectId: string
-  parentId?: string | null
-  issueNumber: number
-  title: string
+export type IssueUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issueNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  type: $Enums.IssueType
-  priority?: $Enums.IssuePriority
-  resolution?: string | null
-  statusId: string
-  assigneeId?: string | null
-  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  startDate?: Date | string | null
-  dueDate?: Date | string | null
-  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type IssueCreateManyAssigneeInput = {
-  id?: string
-  workspaceId: string
-  projectId: string
-  parentId?: string | null
-  issueNumber: number
-  title: string
-  description?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  type: $Enums.IssueType
-  priority?: $Enums.IssuePriority
-  resolution?: string | null
-  statusId: string
-  reporterId: string
-  storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  startDate?: Date | string | null
-  dueDate?: Date | string | null
-  position?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
+  type?: Prisma.EnumIssueTypeFieldUpdateOperationsInput | $Enums.IssueType
+  priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
+  resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  reporterId?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  position?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type IssueUpdateWithoutReporterInput = {
@@ -3492,6 +3825,7 @@ export type IssueUpdateWithoutReporterInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
   targetLinks?: Prisma.IssueLinkUpdateManyWithoutTargetIssueNestedInput
@@ -3517,6 +3851,7 @@ export type IssueUncheckedUpdateWithoutReporterInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3550,6 +3885,7 @@ export type IssueUncheckedUpdateManyWithoutReporterInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3580,6 +3916,7 @@ export type IssueUpdateWithoutAssigneeInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
   targetLinks?: Prisma.IssueLinkUpdateManyWithoutTargetIssueNestedInput
@@ -3605,6 +3942,7 @@ export type IssueUncheckedUpdateWithoutAssigneeInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3638,6 +3976,7 @@ export type IssueUncheckedUpdateManyWithoutAssigneeInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3659,6 +3998,7 @@ export type IssueCreateManyParentInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3689,6 +4029,7 @@ export type IssueUpdateWithoutParentInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutIssuesNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -3714,6 +4055,7 @@ export type IssueUncheckedUpdateWithoutParentInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3747,6 +4089,7 @@ export type IssueUncheckedUpdateManyWithoutParentInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3768,6 +4111,7 @@ export type IssueCreateManyProjectInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3798,6 +4142,7 @@ export type IssueUpdateWithoutProjectInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -3822,6 +4167,7 @@ export type IssueUncheckedUpdateWithoutProjectInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3854,6 +4200,7 @@ export type IssueUncheckedUpdateManyWithoutProjectInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3876,6 +4223,7 @@ export type IssueCreateManyWorkspaceInput = {
   priority?: $Enums.IssuePriority
   resolution?: string | null
   statusId: string
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3906,6 +4254,7 @@ export type IssueUpdateWithoutWorkspaceInput = {
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
   status?: Prisma.WorkflowStatusUpdateOneRequiredWithoutIssuesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -3931,6 +4280,7 @@ export type IssueUncheckedUpdateWithoutWorkspaceInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3964,6 +4314,7 @@ export type IssueUncheckedUpdateManyWithoutWorkspaceInput = {
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -3985,6 +4336,7 @@ export type IssueCreateManyStatusInput = {
   type: $Enums.IssueType
   priority?: $Enums.IssuePriority
   resolution?: string | null
+  createdById: string
   reporterId: string
   assigneeId?: string | null
   storyPoints?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -4015,6 +4367,7 @@ export type IssueUpdateWithoutStatusInput = {
   project?: Prisma.ProjectUpdateOneRequiredWithoutIssuesNestedInput
   parent?: Prisma.IssueUpdateOneWithoutChildrenNestedInput
   children?: Prisma.IssueUpdateManyWithoutParentNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedIssuesNestedInput
   reporter?: Prisma.UserUpdateOneRequiredWithoutReportedIssuesNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedIssuesNestedInput
   sourceLinks?: Prisma.IssueLinkUpdateManyWithoutSourceIssueNestedInput
@@ -4039,6 +4392,7 @@ export type IssueUncheckedUpdateWithoutStatusInput = {
   type?: Prisma.EnumIssueTypeFieldUpdateOperationsInput | $Enums.IssueType
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -4071,6 +4425,7 @@ export type IssueUncheckedUpdateManyWithoutStatusInput = {
   type?: Prisma.EnumIssueTypeFieldUpdateOperationsInput | $Enums.IssueType
   priority?: Prisma.EnumIssuePriorityFieldUpdateOperationsInput | $Enums.IssuePriority
   resolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
   reporterId?: Prisma.StringFieldUpdateOperationsInput | string
   assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   storyPoints?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -4215,6 +4570,7 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   priority?: boolean
   resolution?: boolean
   statusId?: boolean
+  createdById?: boolean
   reporterId?: boolean
   assigneeId?: boolean
   storyPoints?: boolean
@@ -4229,6 +4585,7 @@ export type IssueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   children?: boolean | Prisma.Issue$childrenArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
   sourceLinks?: boolean | Prisma.Issue$sourceLinksArgs<ExtArgs>
@@ -4256,6 +4613,7 @@ export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   priority?: boolean
   resolution?: boolean
   statusId?: boolean
+  createdById?: boolean
   reporterId?: boolean
   assigneeId?: boolean
   storyPoints?: boolean
@@ -4269,6 +4627,7 @@ export type IssueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
 }, ExtArgs["result"]["issue"]>
@@ -4285,6 +4644,7 @@ export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   priority?: boolean
   resolution?: boolean
   statusId?: boolean
+  createdById?: boolean
   reporterId?: boolean
   assigneeId?: boolean
   storyPoints?: boolean
@@ -4298,6 +4658,7 @@ export type IssueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
 }, ExtArgs["result"]["issue"]>
@@ -4314,6 +4675,7 @@ export type IssueSelectScalar = {
   priority?: boolean
   resolution?: boolean
   statusId?: boolean
+  createdById?: boolean
   reporterId?: boolean
   assigneeId?: boolean
   storyPoints?: boolean
@@ -4325,13 +4687,14 @@ export type IssueSelectScalar = {
   deletedAt?: boolean
 }
 
-export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "projectId" | "parentId" | "issueNumber" | "title" | "description" | "type" | "priority" | "resolution" | "statusId" | "reporterId" | "assigneeId" | "storyPoints" | "startDate" | "dueDate" | "position" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["issue"]>
+export type IssueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "projectId" | "parentId" | "issueNumber" | "title" | "description" | "type" | "priority" | "resolution" | "statusId" | "createdById" | "reporterId" | "assigneeId" | "storyPoints" | "startDate" | "dueDate" | "position" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["issue"]>
 export type IssueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   children?: boolean | Prisma.Issue$childrenArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
   sourceLinks?: boolean | Prisma.Issue$sourceLinksArgs<ExtArgs>
@@ -4351,6 +4714,7 @@ export type IssueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
 }
@@ -4359,6 +4723,7 @@ export type IssueIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.Issue$parentArgs<ExtArgs>
   status?: boolean | Prisma.WorkflowStatusDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   reporter?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Issue$assigneeArgs<ExtArgs>
 }
@@ -4371,6 +4736,7 @@ export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     parent: Prisma.$IssuePayload<ExtArgs> | null
     children: Prisma.$IssuePayload<ExtArgs>[]
     status: Prisma.$WorkflowStatusPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs>
     reporter: Prisma.$UserPayload<ExtArgs>
     assignee: Prisma.$UserPayload<ExtArgs> | null
     sourceLinks: Prisma.$IssueLinkPayload<ExtArgs>[]
@@ -4396,6 +4762,7 @@ export type $IssuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     priority: $Enums.IssuePriority
     resolution: string | null
     statusId: string
+    createdById: string
     reporterId: string
     assigneeId: string | null
     storyPoints: runtime.Decimal | null
@@ -4804,6 +5171,7 @@ export interface Prisma__IssueClient<T, Null = never, ExtArgs extends runtime.Ty
   parent<T extends Prisma.Issue$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$parentArgs<ExtArgs>>): Prisma.Prisma__IssueClient<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.Issue$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   status<T extends Prisma.WorkflowStatusDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkflowStatusDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkflowStatusClient<runtime.Types.Result.GetResult<Prisma.$WorkflowStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reporter<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignee<T extends Prisma.Issue$assigneeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$assigneeArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sourceLinks<T extends Prisma.Issue$sourceLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Issue$sourceLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssueLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4856,6 +5224,7 @@ export interface IssueFieldRefs {
   readonly priority: Prisma.FieldRef<"Issue", 'IssuePriority'>
   readonly resolution: Prisma.FieldRef<"Issue", 'String'>
   readonly statusId: Prisma.FieldRef<"Issue", 'String'>
+  readonly createdById: Prisma.FieldRef<"Issue", 'String'>
   readonly reporterId: Prisma.FieldRef<"Issue", 'String'>
   readonly assigneeId: Prisma.FieldRef<"Issue", 'String'>
   readonly storyPoints: Prisma.FieldRef<"Issue", 'Decimal'>

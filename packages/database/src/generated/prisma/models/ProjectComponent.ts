@@ -26,6 +26,7 @@ export type AggregateProjectComponent = {
 
 export type ProjectComponentMinAggregateOutputType = {
   id: string | null
+  ref: string | null
   projectId: string | null
   name: string | null
   description: string | null
@@ -35,6 +36,7 @@ export type ProjectComponentMinAggregateOutputType = {
 
 export type ProjectComponentMaxAggregateOutputType = {
   id: string | null
+  ref: string | null
   projectId: string | null
   name: string | null
   description: string | null
@@ -44,6 +46,7 @@ export type ProjectComponentMaxAggregateOutputType = {
 
 export type ProjectComponentCountAggregateOutputType = {
   id: number
+  ref: number
   projectId: number
   name: number
   description: number
@@ -55,6 +58,7 @@ export type ProjectComponentCountAggregateOutputType = {
 
 export type ProjectComponentMinAggregateInputType = {
   id?: true
+  ref?: true
   projectId?: true
   name?: true
   description?: true
@@ -64,6 +68,7 @@ export type ProjectComponentMinAggregateInputType = {
 
 export type ProjectComponentMaxAggregateInputType = {
   id?: true
+  ref?: true
   projectId?: true
   name?: true
   description?: true
@@ -73,6 +78,7 @@ export type ProjectComponentMaxAggregateInputType = {
 
 export type ProjectComponentCountAggregateInputType = {
   id?: true
+  ref?: true
   projectId?: true
   name?: true
   description?: true
@@ -155,6 +161,7 @@ export type ProjectComponentGroupByArgs<ExtArgs extends runtime.Types.Extensions
 
 export type ProjectComponentGroupByOutputType = {
   id: string
+  ref: string
   projectId: string
   name: string
   description: string | null
@@ -185,6 +192,7 @@ export type ProjectComponentWhereInput = {
   OR?: Prisma.ProjectComponentWhereInput[]
   NOT?: Prisma.ProjectComponentWhereInput | Prisma.ProjectComponentWhereInput[]
   id?: Prisma.UuidFilter<"ProjectComponent"> | string
+  ref?: Prisma.StringFilter<"ProjectComponent"> | string
   projectId?: Prisma.UuidFilter<"ProjectComponent"> | string
   name?: Prisma.StringFilter<"ProjectComponent"> | string
   description?: Prisma.StringNullableFilter<"ProjectComponent"> | string | null
@@ -195,6 +203,7 @@ export type ProjectComponentWhereInput = {
 
 export type ProjectComponentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -205,6 +214,7 @@ export type ProjectComponentOrderByWithRelationInput = {
 
 export type ProjectComponentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  ref?: string
   projectId_name?: Prisma.ProjectComponentProjectIdNameCompoundUniqueInput
   AND?: Prisma.ProjectComponentWhereInput | Prisma.ProjectComponentWhereInput[]
   OR?: Prisma.ProjectComponentWhereInput[]
@@ -215,10 +225,11 @@ export type ProjectComponentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ProjectComponent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectComponent"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.ProjectWhereInput>
-}, "id" | "projectId_name">
+}, "id" | "ref" | "projectId_name">
 
 export type ProjectComponentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -234,6 +245,7 @@ export type ProjectComponentScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProjectComponentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProjectComponentScalarWhereWithAggregatesInput | Prisma.ProjectComponentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"ProjectComponent"> | string
+  ref?: Prisma.StringWithAggregatesFilter<"ProjectComponent"> | string
   projectId?: Prisma.UuidWithAggregatesFilter<"ProjectComponent"> | string
   name?: Prisma.StringWithAggregatesFilter<"ProjectComponent"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"ProjectComponent"> | string | null
@@ -243,6 +255,7 @@ export type ProjectComponentScalarWhereWithAggregatesInput = {
 
 export type ProjectComponentCreateInput = {
   id?: string
+  ref: string
   name: string
   description?: string | null
   createdAt?: Date | string
@@ -252,6 +265,7 @@ export type ProjectComponentCreateInput = {
 
 export type ProjectComponentUncheckedCreateInput = {
   id?: string
+  ref: string
   projectId: string
   name: string
   description?: string | null
@@ -261,6 +275,7 @@ export type ProjectComponentUncheckedCreateInput = {
 
 export type ProjectComponentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -270,6 +285,7 @@ export type ProjectComponentUpdateInput = {
 
 export type ProjectComponentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -279,6 +295,7 @@ export type ProjectComponentUncheckedUpdateInput = {
 
 export type ProjectComponentCreateManyInput = {
   id?: string
+  ref: string
   projectId: string
   name: string
   description?: string | null
@@ -288,6 +305,7 @@ export type ProjectComponentCreateManyInput = {
 
 export type ProjectComponentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -296,6 +314,7 @@ export type ProjectComponentUpdateManyMutationInput = {
 
 export type ProjectComponentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -320,6 +339,7 @@ export type ProjectComponentProjectIdNameCompoundUniqueInput = {
 
 export type ProjectComponentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -329,6 +349,7 @@ export type ProjectComponentCountOrderByAggregateInput = {
 
 export type ProjectComponentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -338,6 +359,7 @@ export type ProjectComponentMaxOrderByAggregateInput = {
 
 export type ProjectComponentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -389,6 +411,7 @@ export type ProjectComponentUncheckedUpdateManyWithoutProjectNestedInput = {
 
 export type ProjectComponentCreateWithoutProjectInput = {
   id?: string
+  ref: string
   name: string
   description?: string | null
   createdAt?: Date | string
@@ -397,6 +420,7 @@ export type ProjectComponentCreateWithoutProjectInput = {
 
 export type ProjectComponentUncheckedCreateWithoutProjectInput = {
   id?: string
+  ref: string
   name: string
   description?: string | null
   createdAt?: Date | string
@@ -434,6 +458,7 @@ export type ProjectComponentScalarWhereInput = {
   OR?: Prisma.ProjectComponentScalarWhereInput[]
   NOT?: Prisma.ProjectComponentScalarWhereInput | Prisma.ProjectComponentScalarWhereInput[]
   id?: Prisma.UuidFilter<"ProjectComponent"> | string
+  ref?: Prisma.StringFilter<"ProjectComponent"> | string
   projectId?: Prisma.UuidFilter<"ProjectComponent"> | string
   name?: Prisma.StringFilter<"ProjectComponent"> | string
   description?: Prisma.StringNullableFilter<"ProjectComponent"> | string | null
@@ -443,6 +468,7 @@ export type ProjectComponentScalarWhereInput = {
 
 export type ProjectComponentCreateManyProjectInput = {
   id?: string
+  ref: string
   name: string
   description?: string | null
   createdAt?: Date | string
@@ -451,6 +477,7 @@ export type ProjectComponentCreateManyProjectInput = {
 
 export type ProjectComponentUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -459,6 +486,7 @@ export type ProjectComponentUpdateWithoutProjectInput = {
 
 export type ProjectComponentUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -467,6 +495,7 @@ export type ProjectComponentUncheckedUpdateWithoutProjectInput = {
 
 export type ProjectComponentUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +506,7 @@ export type ProjectComponentUncheckedUpdateManyWithoutProjectInput = {
 
 export type ProjectComponentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   projectId?: boolean
   name?: boolean
   description?: boolean
@@ -487,6 +517,7 @@ export type ProjectComponentSelect<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type ProjectComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   projectId?: boolean
   name?: boolean
   description?: boolean
@@ -497,6 +528,7 @@ export type ProjectComponentSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
 
 export type ProjectComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   projectId?: boolean
   name?: boolean
   description?: boolean
@@ -507,6 +539,7 @@ export type ProjectComponentSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
 
 export type ProjectComponentSelectScalar = {
   id?: boolean
+  ref?: boolean
   projectId?: boolean
   name?: boolean
   description?: boolean
@@ -514,7 +547,7 @@ export type ProjectComponentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["projectComponent"]>
+export type ProjectComponentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "projectId" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["projectComponent"]>
 export type ProjectComponentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
 }
@@ -532,6 +565,7 @@ export type $ProjectComponentPayload<ExtArgs extends runtime.Types.Extensions.In
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ref: string
     projectId: string
     name: string
     description: string | null
@@ -962,6 +996,7 @@ export interface Prisma__ProjectComponentClient<T, Null = never, ExtArgs extends
  */
 export interface ProjectComponentFieldRefs {
   readonly id: Prisma.FieldRef<"ProjectComponent", 'String'>
+  readonly ref: Prisma.FieldRef<"ProjectComponent", 'String'>
   readonly projectId: Prisma.FieldRef<"ProjectComponent", 'String'>
   readonly name: Prisma.FieldRef<"ProjectComponent", 'String'>
   readonly description: Prisma.FieldRef<"ProjectComponent", 'String'>

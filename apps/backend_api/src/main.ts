@@ -76,9 +76,10 @@ async function bootstrap() {
       .setTitle('Worko API')
       .setDescription('Worko REST API — versioned at /api/v{n}/')
       .setVersion('1.0')
-      .addBearerAuth(
-        { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
-        'access-token',
+      .addCookieAuth(
+        'better-auth.session_token',
+        { type: 'apiKey', in: 'cookie', name: 'better-auth.session_token' },
+        'better-auth.session_token',
       )
       .addServer(`http://localhost:${process.env.PORT ?? 8080}`, 'Local')
       .build();

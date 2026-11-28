@@ -31,6 +31,7 @@ export type CustomFieldMinAggregateOutputType = {
   fieldKey: string | null
   type: $Enums.CustomFieldType | null
   description: string | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type CustomFieldMaxAggregateOutputType = {
   fieldKey: string | null
   type: $Enums.CustomFieldType | null
   description: string | null
+  archivedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type CustomFieldCountAggregateOutputType = {
   fieldKey: number
   type: number
   description: number
+  archivedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type CustomFieldMinAggregateInputType = {
   fieldKey?: true
   type?: true
   description?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type CustomFieldMaxAggregateInputType = {
   fieldKey?: true
   type?: true
   description?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type CustomFieldCountAggregateInputType = {
   fieldKey?: true
   type?: true
   description?: true
+  archivedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type CustomFieldGroupByOutputType = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description: string | null
+  archivedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: CustomFieldCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type CustomFieldWhereInput = {
   fieldKey?: Prisma.StringFilter<"CustomField"> | string
   type?: Prisma.EnumCustomFieldTypeFilter<"CustomField"> | $Enums.CustomFieldType
   description?: Prisma.StringNullableFilter<"CustomField"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"CustomField"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
@@ -219,6 +227,7 @@ export type CustomFieldOrderByWithRelationInput = {
   fieldKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   workspace?: Prisma.WorkspaceOrderByWithRelationInput
@@ -238,6 +247,7 @@ export type CustomFieldWhereUniqueInput = Prisma.AtLeast<{
   fieldKey?: Prisma.StringFilter<"CustomField"> | string
   type?: Prisma.EnumCustomFieldTypeFilter<"CustomField"> | $Enums.CustomFieldType
   description?: Prisma.StringNullableFilter<"CustomField"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"CustomField"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
@@ -253,6 +263,7 @@ export type CustomFieldOrderByWithAggregationInput = {
   fieldKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CustomFieldCountOrderByAggregateInput
@@ -270,6 +281,7 @@ export type CustomFieldScalarWhereWithAggregatesInput = {
   fieldKey?: Prisma.StringWithAggregatesFilter<"CustomField"> | string
   type?: Prisma.EnumCustomFieldTypeWithAggregatesFilter<"CustomField"> | $Enums.CustomFieldType
   description?: Prisma.StringNullableWithAggregatesFilter<"CustomField"> | string | null
+  archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CustomField"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CustomField"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CustomField"> | Date | string
 }
@@ -280,6 +292,7 @@ export type CustomFieldCreateInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutCustomFieldsInput
@@ -295,6 +308,7 @@ export type CustomFieldUncheckedCreateInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.CustomFieldOptionUncheckedCreateNestedManyWithoutFieldInput
@@ -308,6 +322,7 @@ export type CustomFieldUpdateInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutCustomFieldsNestedInput
@@ -323,6 +338,7 @@ export type CustomFieldUncheckedUpdateInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.CustomFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
@@ -337,6 +353,7 @@ export type CustomFieldCreateManyInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -347,6 +364,7 @@ export type CustomFieldUpdateManyMutationInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -358,6 +376,7 @@ export type CustomFieldUncheckedUpdateManyInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -374,6 +393,7 @@ export type CustomFieldCountOrderByAggregateInput = {
   fieldKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -385,6 +405,7 @@ export type CustomFieldMaxOrderByAggregateInput = {
   fieldKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -396,6 +417,7 @@ export type CustomFieldMinOrderByAggregateInput = {
   fieldKey?: Prisma.SortOrder
   type?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  archivedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -509,6 +531,7 @@ export type CustomFieldCreateWithoutOptionsInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutCustomFieldsInput
@@ -523,6 +546,7 @@ export type CustomFieldUncheckedCreateWithoutOptionsInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   values?: Prisma.IssueCustomFieldValueUncheckedCreateNestedManyWithoutFieldInput
@@ -551,6 +575,7 @@ export type CustomFieldUpdateWithoutOptionsInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutCustomFieldsNestedInput
@@ -565,6 +590,7 @@ export type CustomFieldUncheckedUpdateWithoutOptionsInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   values?: Prisma.IssueCustomFieldValueUncheckedUpdateManyWithoutFieldNestedInput
@@ -577,6 +603,7 @@ export type CustomFieldCreateWithoutProjectsInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutCustomFieldsInput
@@ -591,6 +618,7 @@ export type CustomFieldUncheckedCreateWithoutProjectsInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.CustomFieldOptionUncheckedCreateNestedManyWithoutFieldInput
@@ -619,6 +647,7 @@ export type CustomFieldUpdateWithoutProjectsInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutCustomFieldsNestedInput
@@ -633,6 +662,7 @@ export type CustomFieldUncheckedUpdateWithoutProjectsInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.CustomFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
@@ -645,6 +675,7 @@ export type CustomFieldCreateWithoutValuesInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutCustomFieldsInput
@@ -659,6 +690,7 @@ export type CustomFieldUncheckedCreateWithoutValuesInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.CustomFieldOptionUncheckedCreateNestedManyWithoutFieldInput
@@ -687,6 +719,7 @@ export type CustomFieldUpdateWithoutValuesInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutCustomFieldsNestedInput
@@ -701,6 +734,7 @@ export type CustomFieldUncheckedUpdateWithoutValuesInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.CustomFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
@@ -713,6 +747,7 @@ export type CustomFieldCreateWithoutWorkspaceInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.CustomFieldOptionCreateNestedManyWithoutFieldInput
@@ -726,6 +761,7 @@ export type CustomFieldUncheckedCreateWithoutWorkspaceInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.CustomFieldOptionUncheckedCreateNestedManyWithoutFieldInput
@@ -769,6 +805,7 @@ export type CustomFieldScalarWhereInput = {
   fieldKey?: Prisma.StringFilter<"CustomField"> | string
   type?: Prisma.EnumCustomFieldTypeFilter<"CustomField"> | $Enums.CustomFieldType
   description?: Prisma.StringNullableFilter<"CustomField"> | string | null
+  archivedAt?: Prisma.DateTimeNullableFilter<"CustomField"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CustomField"> | Date | string
 }
@@ -779,6 +816,7 @@ export type CustomFieldCreateManyWorkspaceInput = {
   fieldKey: string
   type: $Enums.CustomFieldType
   description?: string | null
+  archivedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -789,6 +827,7 @@ export type CustomFieldUpdateWithoutWorkspaceInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.CustomFieldOptionUpdateManyWithoutFieldNestedInput
@@ -802,6 +841,7 @@ export type CustomFieldUncheckedUpdateWithoutWorkspaceInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.CustomFieldOptionUncheckedUpdateManyWithoutFieldNestedInput
@@ -815,6 +855,7 @@ export type CustomFieldUncheckedUpdateManyWithoutWorkspaceInput = {
   fieldKey?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumCustomFieldTypeFieldUpdateOperationsInput | $Enums.CustomFieldType
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -875,6 +916,7 @@ export type CustomFieldSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   fieldKey?: boolean
   type?: boolean
   description?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
@@ -891,6 +933,7 @@ export type CustomFieldSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   fieldKey?: boolean
   type?: boolean
   description?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
@@ -903,6 +946,7 @@ export type CustomFieldSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   fieldKey?: boolean
   type?: boolean
   description?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
@@ -915,11 +959,12 @@ export type CustomFieldSelectScalar = {
   fieldKey?: boolean
   type?: boolean
   description?: boolean
+  archivedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CustomFieldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "fieldKey" | "type" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["customField"]>
+export type CustomFieldOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "fieldKey" | "type" | "description" | "archivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["customField"]>
 export type CustomFieldInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   options?: boolean | Prisma.CustomField$optionsArgs<ExtArgs>
@@ -949,6 +994,7 @@ export type $CustomFieldPayload<ExtArgs extends runtime.Types.Extensions.Interna
     fieldKey: string
     type: $Enums.CustomFieldType
     description: string | null
+    archivedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["customField"]>
@@ -1384,6 +1430,7 @@ export interface CustomFieldFieldRefs {
   readonly fieldKey: Prisma.FieldRef<"CustomField", 'String'>
   readonly type: Prisma.FieldRef<"CustomField", 'CustomFieldType'>
   readonly description: Prisma.FieldRef<"CustomField", 'String'>
+  readonly archivedAt: Prisma.FieldRef<"CustomField", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"CustomField", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CustomField", 'DateTime'>
 }

@@ -92,3 +92,19 @@ tests: 8 | pass: 8 | fail: 0
 ```
 
 All test records were cleaned up on teardown (and `audit_logs` immutability was verified inside a rolled-back transaction).
+
+---
+
+## 6. Post-audit migrations
+
+After this audit snapshot, the following additive migrations were applied with `prisma migrate deploy`:
+
+| Migration | Change | Status |
+|---|---|---|
+| `20261128183000_project_archive_restore_state` | Adds project archive-state preservation for restore | ✅ Applied |
+| `20261128200000_issue_engine_gaps` | Adds `CLONES` to `IssueLinkType` and `archivedAt` plus an index to `custom_fields` | ✅ Applied |
+| `20261128203000_issue_creator` | Adds `Issue.createdById`, backfilled from the existing `reporterId`, with a user FK | ✅ Applied |
+
+Neither migration resets or drops existing data.
+
+`prisma migrate status` confirmed all 7 migrations are applied and the database schema is up to date.

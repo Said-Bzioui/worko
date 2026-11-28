@@ -33,6 +33,7 @@ model CustomField {
   fieldKey    String          @db.VarChar(100)
   type        CustomFieldType
   description String?         @db.Text
+  archivedAt  DateTime?
 
   workspace Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   options   CustomFieldOption[]
@@ -43,6 +44,7 @@ model CustomField {
   updatedAt DateTime @updatedAt
 
   @@unique([workspaceId, fieldKey])
+  @@index([workspaceId, archivedAt])
   @@map("custom_fields")
 }
 

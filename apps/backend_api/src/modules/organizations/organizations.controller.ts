@@ -11,8 +11,9 @@ import {
   UseGuards,
   Version,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
+import { ReferenceResolutionGuard } from '../../common/references/reference-resolution.guard.js';
 import { AuthGuard } from '../../lib/better-auth/auth.guard.js';
 import type { AuthenticatedUser } from '../../lib/better-auth/auth.types.js';
 import { CurrentUser } from '../../lib/better-auth/current-user.decorator.js';
@@ -25,9 +26,9 @@ import { CreateOrganizationDto } from './dto/create-organization.dto.js';
 import { UpdateOrganizationDto } from './dto/update-organization.dto.js';
 import { OrganizationsService } from './organizations.service.js';
 
-@ApiTags('organizations')
-@ApiBearerAuth('access-token')
-@Controller('organizations')
+@ApiTags('orgs')
+@ApiCookieAuth('better-auth.session_token')
+@Controller('orgs')
 @UseGuards(AuthGuard)
 export class OrganizationsController {
   constructor(private readonly organizationsService: OrganizationsService) {}
@@ -52,18 +53,18 @@ export class OrganizationsController {
     return this.organizationsService.findAllForUser(user.id, pagination);
   }
 
-  @Get(':organizationId')
+  @Get(':orgRef')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.ORGANIZATION_READ)
   @ApiOperation({ summary: 'Get organization details' })
   findOne(@Param('organizationId', ParseUUIDPipe) organizationId: string) {
     return this.organizationsService.findOne(organizationId);
   }
 
-  @Patch(':organizationId')
+  @Patch(':orgRef')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.ORGANIZATION_UPDATE)
   @ApiOperation({ summary: 'Update organization settings' })
   update(
@@ -73,9 +74,9 @@ export class OrganizationsController {
     return this.organizationsService.update(organizationId, dto);
   }
 
-  @Get(':organizationId/members')
+  @Get(':orgRef/members')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.ORGANIZATION_READ)
   @ApiOperation({ summary: 'List organization members' })
   listMembers(
@@ -85,9 +86,9 @@ export class OrganizationsController {
     return this.organizationsService.listMembers(organizationId, pagination);
   }
 
-  @Patch(':organizationId/members/:userId/role')
+  @Patch(':orgRef/members/:userId/role')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.ORGANIZATION_ASSIGN_ROLES)
   @ApiOperation({ summary: 'Assign a role to an organization member' })
   assignRole(
@@ -98,9 +99,9 @@ export class OrganizationsController {
     return this.organizationsService.assignRole(organizationId, userId, dto.roleKey);
   }
 
-  @Delete(':organizationId/members/:userId')
+  @Delete(':orgRef/members/:userId')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.ORGANIZATION_MANAGE_MEMBERS)
   @ApiOperation({ summary: 'Remove a member from the organization' })
   removeMember(

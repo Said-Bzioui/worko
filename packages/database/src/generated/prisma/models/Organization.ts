@@ -26,6 +26,7 @@ export type AggregateOrganization = {
 
 export type OrganizationMinAggregateOutputType = {
   id: string | null
+  ref: string | null
   name: string | null
   slug: string | null
   status: $Enums.OrganizationStatus | null
@@ -35,6 +36,7 @@ export type OrganizationMinAggregateOutputType = {
 
 export type OrganizationMaxAggregateOutputType = {
   id: string | null
+  ref: string | null
   name: string | null
   slug: string | null
   status: $Enums.OrganizationStatus | null
@@ -44,6 +46,7 @@ export type OrganizationMaxAggregateOutputType = {
 
 export type OrganizationCountAggregateOutputType = {
   id: number
+  ref: number
   name: number
   slug: number
   status: number
@@ -55,6 +58,7 @@ export type OrganizationCountAggregateOutputType = {
 
 export type OrganizationMinAggregateInputType = {
   id?: true
+  ref?: true
   name?: true
   slug?: true
   status?: true
@@ -64,6 +68,7 @@ export type OrganizationMinAggregateInputType = {
 
 export type OrganizationMaxAggregateInputType = {
   id?: true
+  ref?: true
   name?: true
   slug?: true
   status?: true
@@ -73,6 +78,7 @@ export type OrganizationMaxAggregateInputType = {
 
 export type OrganizationCountAggregateInputType = {
   id?: true
+  ref?: true
   name?: true
   slug?: true
   status?: true
@@ -155,6 +161,7 @@ export type OrganizationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type OrganizationGroupByOutputType = {
   id: string
+  ref: string
   name: string
   slug: string
   status: $Enums.OrganizationStatus
@@ -185,6 +192,7 @@ export type OrganizationWhereInput = {
   OR?: Prisma.OrganizationWhereInput[]
   NOT?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   id?: Prisma.UuidFilter<"Organization"> | string
+  ref?: Prisma.StringFilter<"Organization"> | string
   name?: Prisma.StringFilter<"Organization"> | string
   slug?: Prisma.StringFilter<"Organization"> | string
   status?: Prisma.EnumOrganizationStatusFilter<"Organization"> | $Enums.OrganizationStatus
@@ -198,6 +206,7 @@ export type OrganizationWhereInput = {
 
 export type OrganizationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -211,6 +220,7 @@ export type OrganizationOrderByWithRelationInput = {
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  ref?: string
   slug?: string
   AND?: Prisma.OrganizationWhereInput | Prisma.OrganizationWhereInput[]
   OR?: Prisma.OrganizationWhereInput[]
@@ -223,10 +233,11 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   workspaces?: Prisma.WorkspaceListRelationFilter
   roleAssignments?: Prisma.OrganizationRoleAssignmentListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
-}, "id" | "slug">
+}, "id" | "ref" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -242,6 +253,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   OR?: Prisma.OrganizationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OrganizationScalarWhereWithAggregatesInput | Prisma.OrganizationScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Organization"> | string
+  ref?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   name?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   status?: Prisma.EnumOrganizationStatusWithAggregatesFilter<"Organization"> | $Enums.OrganizationStatus
@@ -251,6 +263,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
 
 export type OrganizationCreateInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -264,6 +277,7 @@ export type OrganizationCreateInput = {
 
 export type OrganizationUncheckedCreateInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -277,6 +291,7 @@ export type OrganizationUncheckedCreateInput = {
 
 export type OrganizationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -290,6 +305,7 @@ export type OrganizationUpdateInput = {
 
 export type OrganizationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -303,6 +319,7 @@ export type OrganizationUncheckedUpdateInput = {
 
 export type OrganizationCreateManyInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -312,6 +329,7 @@ export type OrganizationCreateManyInput = {
 
 export type OrganizationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -321,6 +339,7 @@ export type OrganizationUpdateManyMutationInput = {
 
 export type OrganizationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -340,6 +359,7 @@ export type OrganizationNullableScalarRelationFilter = {
 
 export type OrganizationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -349,6 +369,7 @@ export type OrganizationCountOrderByAggregateInput = {
 
 export type OrganizationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -358,6 +379,7 @@ export type OrganizationMaxOrderByAggregateInput = {
 
 export type OrganizationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -429,6 +451,7 @@ export type OrganizationUpdateOneRequiredWithoutWorkspacesNestedInput = {
 
 export type OrganizationCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -441,6 +464,7 @@ export type OrganizationCreateWithoutRoleAssignmentsInput = {
 
 export type OrganizationUncheckedCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -469,6 +493,7 @@ export type OrganizationUpdateToOneWithWhereWithoutRoleAssignmentsInput = {
 
 export type OrganizationUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -481,6 +506,7 @@ export type OrganizationUpdateWithoutRoleAssignmentsInput = {
 
 export type OrganizationUncheckedUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -493,6 +519,7 @@ export type OrganizationUncheckedUpdateWithoutRoleAssignmentsInput = {
 
 export type OrganizationCreateWithoutAuditLogsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -505,6 +532,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
 
 export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -533,6 +561,7 @@ export type OrganizationUpdateToOneWithWhereWithoutAuditLogsInput = {
 
 export type OrganizationUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -545,6 +574,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
 
 export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -557,6 +587,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
 
 export type OrganizationCreateWithoutMembersInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -569,6 +600,7 @@ export type OrganizationCreateWithoutMembersInput = {
 
 export type OrganizationUncheckedCreateWithoutMembersInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -597,6 +629,7 @@ export type OrganizationUpdateToOneWithWhereWithoutMembersInput = {
 
 export type OrganizationUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -609,6 +642,7 @@ export type OrganizationUpdateWithoutMembersInput = {
 
 export type OrganizationUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -621,6 +655,7 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
 
 export type OrganizationCreateWithoutWorkspacesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -633,6 +668,7 @@ export type OrganizationCreateWithoutWorkspacesInput = {
 
 export type OrganizationUncheckedCreateWithoutWorkspacesInput = {
   id?: string
+  ref: string
   name: string
   slug: string
   status?: $Enums.OrganizationStatus
@@ -661,6 +697,7 @@ export type OrganizationUpdateToOneWithWhereWithoutWorkspacesInput = {
 
 export type OrganizationUpdateWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -673,6 +710,7 @@ export type OrganizationUpdateWithoutWorkspacesInput = {
 
 export type OrganizationUncheckedUpdateWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
@@ -743,6 +781,7 @@ export type OrganizationCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtim
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   name?: boolean
   slug?: boolean
   status?: boolean
@@ -757,6 +796,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   name?: boolean
   slug?: boolean
   status?: boolean
@@ -766,6 +806,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 
 export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   name?: boolean
   slug?: boolean
   status?: boolean
@@ -775,6 +816,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 
 export type OrganizationSelectScalar = {
   id?: boolean
+  ref?: boolean
   name?: boolean
   slug?: boolean
   status?: boolean
@@ -782,7 +824,7 @@ export type OrganizationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "name" | "slug" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   workspaces?: boolean | Prisma.Organization$workspacesArgs<ExtArgs>
@@ -803,6 +845,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ref: string
     name: string
     slug: string
     status: $Enums.OrganizationStatus
@@ -1236,6 +1279,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
  */
 export interface OrganizationFieldRefs {
   readonly id: Prisma.FieldRef<"Organization", 'String'>
+  readonly ref: Prisma.FieldRef<"Organization", 'String'>
   readonly name: Prisma.FieldRef<"Organization", 'String'>
   readonly slug: Prisma.FieldRef<"Organization", 'String'>
   readonly status: Prisma.FieldRef<"Organization", 'OrganizationStatus'>

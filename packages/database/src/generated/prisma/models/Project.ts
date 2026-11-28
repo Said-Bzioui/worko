@@ -36,6 +36,7 @@ export type ProjectSumAggregateOutputType = {
 
 export type ProjectMinAggregateOutputType = {
   id: string | null
+  ref: string | null
   workspaceId: string | null
   teamId: string | null
   workflowSchemeId: string | null
@@ -43,6 +44,7 @@ export type ProjectMinAggregateOutputType = {
   key: string | null
   description: string | null
   status: $Enums.ProjectStatus | null
+  statusBeforeArchive: $Enums.ProjectStatus | null
   nextIssueNumber: number | null
   startDate: Date | null
   dueDate: Date | null
@@ -52,6 +54,7 @@ export type ProjectMinAggregateOutputType = {
 
 export type ProjectMaxAggregateOutputType = {
   id: string | null
+  ref: string | null
   workspaceId: string | null
   teamId: string | null
   workflowSchemeId: string | null
@@ -59,6 +62,7 @@ export type ProjectMaxAggregateOutputType = {
   key: string | null
   description: string | null
   status: $Enums.ProjectStatus | null
+  statusBeforeArchive: $Enums.ProjectStatus | null
   nextIssueNumber: number | null
   startDate: Date | null
   dueDate: Date | null
@@ -68,6 +72,7 @@ export type ProjectMaxAggregateOutputType = {
 
 export type ProjectCountAggregateOutputType = {
   id: number
+  ref: number
   workspaceId: number
   teamId: number
   workflowSchemeId: number
@@ -75,6 +80,7 @@ export type ProjectCountAggregateOutputType = {
   key: number
   description: number
   status: number
+  statusBeforeArchive: number
   nextIssueNumber: number
   startDate: number
   dueDate: number
@@ -94,6 +100,7 @@ export type ProjectSumAggregateInputType = {
 
 export type ProjectMinAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   teamId?: true
   workflowSchemeId?: true
@@ -101,6 +108,7 @@ export type ProjectMinAggregateInputType = {
   key?: true
   description?: true
   status?: true
+  statusBeforeArchive?: true
   nextIssueNumber?: true
   startDate?: true
   dueDate?: true
@@ -110,6 +118,7 @@ export type ProjectMinAggregateInputType = {
 
 export type ProjectMaxAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   teamId?: true
   workflowSchemeId?: true
@@ -117,6 +126,7 @@ export type ProjectMaxAggregateInputType = {
   key?: true
   description?: true
   status?: true
+  statusBeforeArchive?: true
   nextIssueNumber?: true
   startDate?: true
   dueDate?: true
@@ -126,6 +136,7 @@ export type ProjectMaxAggregateInputType = {
 
 export type ProjectCountAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   teamId?: true
   workflowSchemeId?: true
@@ -133,6 +144,7 @@ export type ProjectCountAggregateInputType = {
   key?: true
   description?: true
   status?: true
+  statusBeforeArchive?: true
   nextIssueNumber?: true
   startDate?: true
   dueDate?: true
@@ -229,6 +241,7 @@ export type ProjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type ProjectGroupByOutputType = {
   id: string
+  ref: string
   workspaceId: string
   teamId: string | null
   workflowSchemeId: string | null
@@ -236,6 +249,7 @@ export type ProjectGroupByOutputType = {
   key: string
   description: string | null
   status: $Enums.ProjectStatus
+  statusBeforeArchive: $Enums.ProjectStatus | null
   nextIssueNumber: number
   startDate: Date | null
   dueDate: Date | null
@@ -268,6 +282,7 @@ export type ProjectWhereInput = {
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   id?: Prisma.UuidFilter<"Project"> | string
+  ref?: Prisma.StringFilter<"Project"> | string
   workspaceId?: Prisma.UuidFilter<"Project"> | string
   teamId?: Prisma.UuidNullableFilter<"Project"> | string | null
   workflowSchemeId?: Prisma.UuidNullableFilter<"Project"> | string | null
@@ -275,6 +290,7 @@ export type ProjectWhereInput = {
   key?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.EnumProjectStatusNullableFilter<"Project"> | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFilter<"Project"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -295,6 +311,7 @@ export type ProjectWhereInput = {
 
 export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowSchemeId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -302,6 +319,7 @@ export type ProjectOrderByWithRelationInput = {
   key?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  statusBeforeArchive?: Prisma.SortOrderInput | Prisma.SortOrder
   nextIssueNumber?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,6 +340,7 @@ export type ProjectOrderByWithRelationInput = {
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  ref?: string
   workspaceId_key?: Prisma.ProjectWorkspaceIdKeyCompoundUniqueInput
   id_workspaceId?: Prisma.ProjectIdWorkspaceIdCompoundUniqueInput
   AND?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
@@ -334,6 +353,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   key?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.EnumProjectStatusNullableFilter<"Project"> | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFilter<"Project"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -350,10 +370,11 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   versions?: Prisma.ProjectVersionListRelationFilter
   roleAssignments?: Prisma.ProjectRoleAssignmentListRelationFilter
   customFields?: Prisma.ProjectCustomFieldListRelationFilter
-}, "id" | "workspaceId_key" | "id_workspaceId">
+}, "id" | "ref" | "workspaceId_key" | "id_workspaceId">
 
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowSchemeId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -361,6 +382,7 @@ export type ProjectOrderByWithAggregationInput = {
   key?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  statusBeforeArchive?: Prisma.SortOrderInput | Prisma.SortOrder
   nextIssueNumber?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -378,6 +400,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProjectScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProjectScalarWhereWithAggregatesInput | Prisma.ProjectScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Project"> | string
+  ref?: Prisma.StringWithAggregatesFilter<"Project"> | string
   workspaceId?: Prisma.UuidWithAggregatesFilter<"Project"> | string
   teamId?: Prisma.UuidNullableWithAggregatesFilter<"Project"> | string | null
   workflowSchemeId?: Prisma.UuidNullableWithAggregatesFilter<"Project"> | string | null
@@ -385,6 +408,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   key?: Prisma.StringWithAggregatesFilter<"Project"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.EnumProjectStatusNullableWithAggregatesFilter<"Project"> | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntWithAggregatesFilter<"Project"> | number
   startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
@@ -394,10 +418,12 @@ export type ProjectScalarWhereWithAggregatesInput = {
 
 export type ProjectCreateInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -418,6 +444,7 @@ export type ProjectCreateInput = {
 
 export type ProjectUncheckedCreateInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -425,6 +452,7 @@ export type ProjectUncheckedCreateInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -442,10 +470,12 @@ export type ProjectUncheckedCreateInput = {
 
 export type ProjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -466,6 +496,7 @@ export type ProjectUpdateInput = {
 
 export type ProjectUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -473,6 +504,7 @@ export type ProjectUncheckedUpdateInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -490,6 +522,7 @@ export type ProjectUncheckedUpdateInput = {
 
 export type ProjectCreateManyInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -497,6 +530,7 @@ export type ProjectCreateManyInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -506,10 +540,12 @@ export type ProjectCreateManyInput = {
 
 export type ProjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -519,6 +555,7 @@ export type ProjectUpdateManyMutationInput = {
 
 export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -526,6 +563,7 @@ export type ProjectUncheckedUpdateManyInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -550,6 +588,7 @@ export type ProjectIdWorkspaceIdCompoundUniqueInput = {
 
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   workflowSchemeId?: Prisma.SortOrder
@@ -557,6 +596,7 @@ export type ProjectCountOrderByAggregateInput = {
   key?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  statusBeforeArchive?: Prisma.SortOrder
   nextIssueNumber?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
@@ -570,6 +610,7 @@ export type ProjectAvgOrderByAggregateInput = {
 
 export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   workflowSchemeId?: Prisma.SortOrder
@@ -577,6 +618,7 @@ export type ProjectMaxOrderByAggregateInput = {
   key?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  statusBeforeArchive?: Prisma.SortOrder
   nextIssueNumber?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
@@ -586,6 +628,7 @@ export type ProjectMaxOrderByAggregateInput = {
 
 export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   workflowSchemeId?: Prisma.SortOrder
@@ -593,6 +636,7 @@ export type ProjectMinOrderByAggregateInput = {
   key?: Prisma.SortOrder
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  statusBeforeArchive?: Prisma.SortOrder
   nextIssueNumber?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
@@ -686,6 +730,10 @@ export type ProjectUpdateOneRequiredWithoutIssuesNestedInput = {
 
 export type EnumProjectStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProjectStatus
+}
+
+export type NullableEnumProjectStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProjectStatus | null
 }
 
 export type ProjectCreateNestedOneWithoutMembersInput = {
@@ -858,10 +906,12 @@ export type ProjectUncheckedUpdateManyWithoutWorkflowSchemeNestedInput = {
 
 export type ProjectCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -881,6 +931,7 @@ export type ProjectCreateWithoutRoleAssignmentsInput = {
 
 export type ProjectUncheckedCreateWithoutRoleAssignmentsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -888,6 +939,7 @@ export type ProjectUncheckedCreateWithoutRoleAssignmentsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -920,10 +972,12 @@ export type ProjectUpdateToOneWithWhereWithoutRoleAssignmentsInput = {
 
 export type ProjectUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -943,6 +997,7 @@ export type ProjectUpdateWithoutRoleAssignmentsInput = {
 
 export type ProjectUncheckedUpdateWithoutRoleAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -950,6 +1005,7 @@ export type ProjectUncheckedUpdateWithoutRoleAssignmentsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -966,10 +1022,12 @@ export type ProjectUncheckedUpdateWithoutRoleAssignmentsInput = {
 
 export type ProjectCreateWithoutBoardsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -989,6 +1047,7 @@ export type ProjectCreateWithoutBoardsInput = {
 
 export type ProjectUncheckedCreateWithoutBoardsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -996,6 +1055,7 @@ export type ProjectUncheckedCreateWithoutBoardsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1028,10 +1088,12 @@ export type ProjectUpdateToOneWithWhereWithoutBoardsInput = {
 
 export type ProjectUpdateWithoutBoardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1051,6 +1113,7 @@ export type ProjectUpdateWithoutBoardsInput = {
 
 export type ProjectUncheckedUpdateWithoutBoardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1058,6 +1121,7 @@ export type ProjectUncheckedUpdateWithoutBoardsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1074,10 +1138,12 @@ export type ProjectUncheckedUpdateWithoutBoardsInput = {
 
 export type ProjectCreateWithoutSprintsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1097,6 +1163,7 @@ export type ProjectCreateWithoutSprintsInput = {
 
 export type ProjectUncheckedCreateWithoutSprintsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1104,6 +1171,7 @@ export type ProjectUncheckedCreateWithoutSprintsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1136,10 +1204,12 @@ export type ProjectUpdateToOneWithWhereWithoutSprintsInput = {
 
 export type ProjectUpdateWithoutSprintsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1159,6 +1229,7 @@ export type ProjectUpdateWithoutSprintsInput = {
 
 export type ProjectUncheckedUpdateWithoutSprintsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1166,6 +1237,7 @@ export type ProjectUncheckedUpdateWithoutSprintsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1182,10 +1254,12 @@ export type ProjectUncheckedUpdateWithoutSprintsInput = {
 
 export type ProjectCreateWithoutCustomFieldsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1205,6 +1279,7 @@ export type ProjectCreateWithoutCustomFieldsInput = {
 
 export type ProjectUncheckedCreateWithoutCustomFieldsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1212,6 +1287,7 @@ export type ProjectUncheckedCreateWithoutCustomFieldsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1244,10 +1320,12 @@ export type ProjectUpdateToOneWithWhereWithoutCustomFieldsInput = {
 
 export type ProjectUpdateWithoutCustomFieldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1267,6 +1345,7 @@ export type ProjectUpdateWithoutCustomFieldsInput = {
 
 export type ProjectUncheckedUpdateWithoutCustomFieldsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1274,6 +1353,7 @@ export type ProjectUncheckedUpdateWithoutCustomFieldsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1290,10 +1370,12 @@ export type ProjectUncheckedUpdateWithoutCustomFieldsInput = {
 
 export type ProjectCreateWithoutIssuesInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1313,6 +1395,7 @@ export type ProjectCreateWithoutIssuesInput = {
 
 export type ProjectUncheckedCreateWithoutIssuesInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1320,6 +1403,7 @@ export type ProjectUncheckedCreateWithoutIssuesInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1352,10 +1436,12 @@ export type ProjectUpdateToOneWithWhereWithoutIssuesInput = {
 
 export type ProjectUpdateWithoutIssuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1375,6 +1461,7 @@ export type ProjectUpdateWithoutIssuesInput = {
 
 export type ProjectUncheckedUpdateWithoutIssuesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1382,6 +1469,7 @@ export type ProjectUncheckedUpdateWithoutIssuesInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1398,10 +1486,12 @@ export type ProjectUncheckedUpdateWithoutIssuesInput = {
 
 export type ProjectCreateWithoutMembersInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1421,6 +1511,7 @@ export type ProjectCreateWithoutMembersInput = {
 
 export type ProjectUncheckedCreateWithoutMembersInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1428,6 +1519,7 @@ export type ProjectUncheckedCreateWithoutMembersInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1460,10 +1552,12 @@ export type ProjectUpdateToOneWithWhereWithoutMembersInput = {
 
 export type ProjectUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1483,6 +1577,7 @@ export type ProjectUpdateWithoutMembersInput = {
 
 export type ProjectUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1490,6 +1585,7 @@ export type ProjectUncheckedUpdateWithoutMembersInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1506,10 +1602,12 @@ export type ProjectUncheckedUpdateWithoutMembersInput = {
 
 export type ProjectCreateWithoutComponentsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1529,6 +1627,7 @@ export type ProjectCreateWithoutComponentsInput = {
 
 export type ProjectUncheckedCreateWithoutComponentsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1536,6 +1635,7 @@ export type ProjectUncheckedCreateWithoutComponentsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1568,10 +1668,12 @@ export type ProjectUpdateToOneWithWhereWithoutComponentsInput = {
 
 export type ProjectUpdateWithoutComponentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1591,6 +1693,7 @@ export type ProjectUpdateWithoutComponentsInput = {
 
 export type ProjectUncheckedUpdateWithoutComponentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1598,6 +1701,7 @@ export type ProjectUncheckedUpdateWithoutComponentsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1614,10 +1718,12 @@ export type ProjectUncheckedUpdateWithoutComponentsInput = {
 
 export type ProjectCreateWithoutVersionsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1637,6 +1743,7 @@ export type ProjectCreateWithoutVersionsInput = {
 
 export type ProjectUncheckedCreateWithoutVersionsInput = {
   id?: string
+  ref: string
   workspaceId: string
   teamId?: string | null
   workflowSchemeId?: string | null
@@ -1644,6 +1751,7 @@ export type ProjectUncheckedCreateWithoutVersionsInput = {
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1676,10 +1784,12 @@ export type ProjectUpdateToOneWithWhereWithoutVersionsInput = {
 
 export type ProjectUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1699,6 +1809,7 @@ export type ProjectUpdateWithoutVersionsInput = {
 
 export type ProjectUncheckedUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1706,6 +1817,7 @@ export type ProjectUncheckedUpdateWithoutVersionsInput = {
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1722,10 +1834,12 @@ export type ProjectUncheckedUpdateWithoutVersionsInput = {
 
 export type ProjectCreateWithoutWorkspaceInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1745,12 +1859,14 @@ export type ProjectCreateWithoutWorkspaceInput = {
 
 export type ProjectUncheckedCreateWithoutWorkspaceInput = {
   id?: string
+  ref: string
   teamId?: string | null
   workflowSchemeId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1797,6 +1913,7 @@ export type ProjectScalarWhereInput = {
   OR?: Prisma.ProjectScalarWhereInput[]
   NOT?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
   id?: Prisma.UuidFilter<"Project"> | string
+  ref?: Prisma.StringFilter<"Project"> | string
   workspaceId?: Prisma.UuidFilter<"Project"> | string
   teamId?: Prisma.UuidNullableFilter<"Project"> | string | null
   workflowSchemeId?: Prisma.UuidNullableFilter<"Project"> | string | null
@@ -1804,6 +1921,7 @@ export type ProjectScalarWhereInput = {
   key?: Prisma.StringFilter<"Project"> | string
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.EnumProjectStatusNullableFilter<"Project"> | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFilter<"Project"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
@@ -1813,10 +1931,12 @@ export type ProjectScalarWhereInput = {
 
 export type ProjectCreateWithoutTeamInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1836,11 +1956,13 @@ export type ProjectCreateWithoutTeamInput = {
 
 export type ProjectUncheckedCreateWithoutTeamInput = {
   id?: string
+  ref: string
   workflowSchemeId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1884,10 +2006,12 @@ export type ProjectUpdateManyWithWhereWithoutTeamInput = {
 
 export type ProjectCreateWithoutWorkflowSchemeInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1907,11 +2031,13 @@ export type ProjectCreateWithoutWorkflowSchemeInput = {
 
 export type ProjectUncheckedCreateWithoutWorkflowSchemeInput = {
   id?: string
+  ref: string
   teamId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1955,12 +2081,14 @@ export type ProjectUpdateManyWithWhereWithoutWorkflowSchemeInput = {
 
 export type ProjectCreateManyWorkspaceInput = {
   id?: string
+  ref: string
   teamId?: string | null
   workflowSchemeId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -1970,10 +2098,12 @@ export type ProjectCreateManyWorkspaceInput = {
 
 export type ProjectUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1993,12 +2123,14 @@ export type ProjectUpdateWithoutWorkspaceInput = {
 
 export type ProjectUncheckedUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2016,12 +2148,14 @@ export type ProjectUncheckedUpdateWithoutWorkspaceInput = {
 
 export type ProjectUncheckedUpdateManyWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2031,11 +2165,13 @@ export type ProjectUncheckedUpdateManyWithoutWorkspaceInput = {
 
 export type ProjectCreateManyTeamInput = {
   id?: string
+  ref: string
   workflowSchemeId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -2045,10 +2181,12 @@ export type ProjectCreateManyTeamInput = {
 
 export type ProjectUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2068,11 +2206,13 @@ export type ProjectUpdateWithoutTeamInput = {
 
 export type ProjectUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2090,11 +2230,13 @@ export type ProjectUncheckedUpdateWithoutTeamInput = {
 
 export type ProjectUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workflowSchemeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2104,11 +2246,13 @@ export type ProjectUncheckedUpdateManyWithoutTeamInput = {
 
 export type ProjectCreateManyWorkflowSchemeInput = {
   id?: string
+  ref: string
   teamId?: string | null
   name: string
   key: string
   description?: string | null
   status?: $Enums.ProjectStatus
+  statusBeforeArchive?: $Enums.ProjectStatus | null
   nextIssueNumber?: number
   startDate?: Date | string | null
   dueDate?: Date | string | null
@@ -2118,10 +2262,12 @@ export type ProjectCreateManyWorkflowSchemeInput = {
 
 export type ProjectUpdateWithoutWorkflowSchemeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2141,11 +2287,13 @@ export type ProjectUpdateWithoutWorkflowSchemeInput = {
 
 export type ProjectUncheckedUpdateWithoutWorkflowSchemeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2163,11 +2311,13 @@ export type ProjectUncheckedUpdateWithoutWorkflowSchemeInput = {
 
 export type ProjectUncheckedUpdateManyWithoutWorkflowSchemeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  statusBeforeArchive?: Prisma.NullableEnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus | null
   nextIssueNumber?: Prisma.IntFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2271,6 +2421,7 @@ export type ProjectCountOutputTypeCountCustomFieldsArgs<ExtArgs extends runtime.
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   teamId?: boolean
   workflowSchemeId?: boolean
@@ -2278,6 +2429,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   key?: boolean
   description?: boolean
   status?: boolean
+  statusBeforeArchive?: boolean
   nextIssueNumber?: boolean
   startDate?: boolean
   dueDate?: boolean
@@ -2299,6 +2451,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   teamId?: boolean
   workflowSchemeId?: boolean
@@ -2306,6 +2459,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   key?: boolean
   description?: boolean
   status?: boolean
+  statusBeforeArchive?: boolean
   nextIssueNumber?: boolean
   startDate?: boolean
   dueDate?: boolean
@@ -2318,6 +2472,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   teamId?: boolean
   workflowSchemeId?: boolean
@@ -2325,6 +2480,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   key?: boolean
   description?: boolean
   status?: boolean
+  statusBeforeArchive?: boolean
   nextIssueNumber?: boolean
   startDate?: boolean
   dueDate?: boolean
@@ -2337,6 +2493,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 
 export type ProjectSelectScalar = {
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   teamId?: boolean
   workflowSchemeId?: boolean
@@ -2344,6 +2501,7 @@ export type ProjectSelectScalar = {
   key?: boolean
   description?: boolean
   status?: boolean
+  statusBeforeArchive?: boolean
   nextIssueNumber?: boolean
   startDate?: boolean
   dueDate?: boolean
@@ -2351,7 +2509,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "teamId" | "workflowSchemeId" | "name" | "key" | "description" | "status" | "nextIssueNumber" | "startDate" | "dueDate" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "workspaceId" | "teamId" | "workflowSchemeId" | "name" | "key" | "description" | "status" | "statusBeforeArchive" | "nextIssueNumber" | "startDate" | "dueDate" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   team?: boolean | Prisma.Project$teamArgs<ExtArgs>
@@ -2394,6 +2552,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ref: string
     workspaceId: string
     teamId: string | null
     workflowSchemeId: string | null
@@ -2401,6 +2560,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     key: string
     description: string | null
     status: $Enums.ProjectStatus
+    statusBeforeArchive: $Enums.ProjectStatus | null
     nextIssueNumber: number
     startDate: Date | null
     dueDate: Date | null
@@ -2841,6 +3001,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'String'>
+  readonly ref: Prisma.FieldRef<"Project", 'String'>
   readonly workspaceId: Prisma.FieldRef<"Project", 'String'>
   readonly teamId: Prisma.FieldRef<"Project", 'String'>
   readonly workflowSchemeId: Prisma.FieldRef<"Project", 'String'>
@@ -2848,6 +3009,7 @@ export interface ProjectFieldRefs {
   readonly key: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
+  readonly statusBeforeArchive: Prisma.FieldRef<"Project", 'ProjectStatus'>
   readonly nextIssueNumber: Prisma.FieldRef<"Project", 'Int'>
   readonly startDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly dueDate: Prisma.FieldRef<"Project", 'DateTime'>

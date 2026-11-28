@@ -12,8 +12,9 @@ import {
   UseGuards,
   Version,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCookieAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
+import { ReferenceResolutionGuard } from '../../common/references/reference-resolution.guard.js';
 import { AuthGuard } from '../../lib/better-auth/auth.guard.js';
 import type {
   AuthenticatedRequest,
@@ -32,15 +33,15 @@ import { UpdateWorkspaceDto } from './dto/update-workspace.dto.js';
 import { WorkspacesService } from './workspaces.service.js';
 
 @ApiTags('workspaces')
-@ApiBearerAuth('access-token')
+@ApiCookieAuth('better-auth.session_token')
 @Controller()
 @UseGuards(AuthGuard)
 export class WorkspacesController {
   constructor(private readonly workspacesService: WorkspacesService) {}
 
-  @Post('organizations/:organizationId/workspaces')
+  @Post('orgs/:orgRef/workspaces')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_CREATE)
   @ApiOperation({ summary: 'Create a workspace inside an organization' })
   createInOrganization(
@@ -51,9 +52,9 @@ export class WorkspacesController {
     return this.workspacesService.createInOrganization(organizationId, user.id, dto);
   }
 
-  @Get('organizations/:organizationId/workspaces')
+  @Get('orgs/:orgRef/workspaces')
   @Version('1')
-  @UseGuards(OrgMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, OrgMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_READ)
   @ApiOperation({ summary: 'List workspaces accessible to the user in an organization' })
   findAllInOrganization(
@@ -68,18 +69,18 @@ export class WorkspacesController {
     );
   }
 
-  @Get('workspaces/:workspaceId')
+  @Get('orgs/:orgRef/workspaces/:workspaceRef')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_READ)
   @ApiOperation({ summary: 'Get workspace details' })
   findOne(@Param('workspaceId', ParseUUIDPipe) workspaceId: string) {
     return this.workspacesService.findOne(workspaceId);
   }
 
-  @Patch('workspaces/:workspaceId')
+  @Patch('orgs/:orgRef/workspaces/:workspaceRef')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_UPDATE)
   @ApiOperation({ summary: 'Update workspace settings' })
   update(
@@ -89,9 +90,9 @@ export class WorkspacesController {
     return this.workspacesService.update(workspaceId, dto);
   }
 
-  @Get('workspaces/:workspaceId/members')
+  @Get('orgs/:orgRef/workspaces/:workspaceRef/members')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_READ)
   @ApiOperation({ summary: 'List workspace members' })
   listMembers(
@@ -101,9 +102,9 @@ export class WorkspacesController {
     return this.workspacesService.listMembers(workspaceId, pagination);
   }
 
-  @Post('workspaces/:workspaceId/members')
+  @Post('orgs/:orgRef/workspaces/:workspaceRef/members')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_MANAGE_MEMBERS)
   @ApiOperation({ summary: 'Add an organization member to the workspace' })
   addMember(
@@ -118,9 +119,9 @@ export class WorkspacesController {
     );
   }
 
-  @Patch('workspaces/:workspaceId/members/:userId/role')
+  @Patch('orgs/:orgRef/workspaces/:workspaceRef/members/:userId/role')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_ASSIGN_ROLES)
   @ApiOperation({ summary: 'Change a workspace member role' })
   updateMemberRole(
@@ -131,9 +132,9 @@ export class WorkspacesController {
     return this.workspacesService.updateMemberRole(workspaceId, userId, dto.roleKey);
   }
 
-  @Delete('workspaces/:workspaceId/members/:userId')
+  @Delete('orgs/:orgRef/workspaces/:workspaceRef/members/:userId')
   @Version('1')
-  @UseGuards(WorkspaceMemberGuard, PermissionGuard)
+  @UseGuards(ReferenceResolutionGuard, WorkspaceMemberGuard, PermissionGuard)
   @RequirePermissions(PERMISSIONS.WORKSPACE_MANAGE_MEMBERS)
   @ApiOperation({ summary: 'Remove a member from the workspace' })
   removeMember(

@@ -26,6 +26,7 @@ export type AggregateTeam = {
 
 export type TeamMinAggregateOutputType = {
   id: string | null
+  ref: string | null
   workspaceId: string | null
   name: string | null
   key: string | null
@@ -36,6 +37,7 @@ export type TeamMinAggregateOutputType = {
 
 export type TeamMaxAggregateOutputType = {
   id: string | null
+  ref: string | null
   workspaceId: string | null
   name: string | null
   key: string | null
@@ -46,6 +48,7 @@ export type TeamMaxAggregateOutputType = {
 
 export type TeamCountAggregateOutputType = {
   id: number
+  ref: number
   workspaceId: number
   name: number
   key: number
@@ -58,6 +61,7 @@ export type TeamCountAggregateOutputType = {
 
 export type TeamMinAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   name?: true
   key?: true
@@ -68,6 +72,7 @@ export type TeamMinAggregateInputType = {
 
 export type TeamMaxAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   name?: true
   key?: true
@@ -78,6 +83,7 @@ export type TeamMaxAggregateInputType = {
 
 export type TeamCountAggregateInputType = {
   id?: true
+  ref?: true
   workspaceId?: true
   name?: true
   key?: true
@@ -161,6 +167,7 @@ export type TeamGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type TeamGroupByOutputType = {
   id: string
+  ref: string
   workspaceId: string
   name: string
   key: string
@@ -192,6 +199,7 @@ export type TeamWhereInput = {
   OR?: Prisma.TeamWhereInput[]
   NOT?: Prisma.TeamWhereInput | Prisma.TeamWhereInput[]
   id?: Prisma.UuidFilter<"Team"> | string
+  ref?: Prisma.StringFilter<"Team"> | string
   workspaceId?: Prisma.UuidFilter<"Team"> | string
   name?: Prisma.StringFilter<"Team"> | string
   key?: Prisma.StringFilter<"Team"> | string
@@ -205,6 +213,7 @@ export type TeamWhereInput = {
 
 export type TeamOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   key?: Prisma.SortOrder
@@ -218,6 +227,7 @@ export type TeamOrderByWithRelationInput = {
 
 export type TeamWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  ref?: string
   workspaceId_key?: Prisma.TeamWorkspaceIdKeyCompoundUniqueInput
   id_workspaceId?: Prisma.TeamIdWorkspaceIdCompoundUniqueInput
   AND?: Prisma.TeamWhereInput | Prisma.TeamWhereInput[]
@@ -232,10 +242,11 @@ export type TeamWhereUniqueInput = Prisma.AtLeast<{
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   members?: Prisma.TeamMemberListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
-}, "id" | "workspaceId_key" | "id_workspaceId">
+}, "id" | "ref" | "workspaceId_key" | "id_workspaceId">
 
 export type TeamOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   key?: Prisma.SortOrder
@@ -252,6 +263,7 @@ export type TeamScalarWhereWithAggregatesInput = {
   OR?: Prisma.TeamScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TeamScalarWhereWithAggregatesInput | Prisma.TeamScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Team"> | string
+  ref?: Prisma.StringWithAggregatesFilter<"Team"> | string
   workspaceId?: Prisma.UuidWithAggregatesFilter<"Team"> | string
   name?: Prisma.StringWithAggregatesFilter<"Team"> | string
   key?: Prisma.StringWithAggregatesFilter<"Team"> | string
@@ -262,6 +274,7 @@ export type TeamScalarWhereWithAggregatesInput = {
 
 export type TeamCreateInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -274,6 +287,7 @@ export type TeamCreateInput = {
 
 export type TeamUncheckedCreateInput = {
   id?: string
+  ref: string
   workspaceId: string
   name: string
   key: string
@@ -286,6 +300,7 @@ export type TeamUncheckedCreateInput = {
 
 export type TeamUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -298,6 +313,7 @@ export type TeamUpdateInput = {
 
 export type TeamUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
@@ -310,6 +326,7 @@ export type TeamUncheckedUpdateInput = {
 
 export type TeamCreateManyInput = {
   id?: string
+  ref: string
   workspaceId: string
   name: string
   key: string
@@ -320,6 +337,7 @@ export type TeamCreateManyInput = {
 
 export type TeamUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -329,6 +347,7 @@ export type TeamUpdateManyMutationInput = {
 
 export type TeamUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
@@ -364,6 +383,7 @@ export type TeamIdWorkspaceIdCompoundUniqueInput = {
 
 export type TeamCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   key?: Prisma.SortOrder
@@ -374,6 +394,7 @@ export type TeamCountOrderByAggregateInput = {
 
 export type TeamMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   key?: Prisma.SortOrder
@@ -384,6 +405,7 @@ export type TeamMaxOrderByAggregateInput = {
 
 export type TeamMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ref?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   key?: Prisma.SortOrder
@@ -471,6 +493,7 @@ export type TeamUpdateOneRequiredWithoutMembersNestedInput = {
 
 export type TeamCreateWithoutProjectsInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -482,6 +505,7 @@ export type TeamCreateWithoutProjectsInput = {
 
 export type TeamUncheckedCreateWithoutProjectsInput = {
   id?: string
+  ref: string
   workspaceId: string
   name: string
   key: string
@@ -509,6 +533,7 @@ export type TeamUpdateToOneWithWhereWithoutProjectsInput = {
 
 export type TeamUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -520,6 +545,7 @@ export type TeamUpdateWithoutProjectsInput = {
 
 export type TeamUncheckedUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
@@ -531,6 +557,7 @@ export type TeamUncheckedUpdateWithoutProjectsInput = {
 
 export type TeamCreateWithoutWorkspaceInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -542,6 +569,7 @@ export type TeamCreateWithoutWorkspaceInput = {
 
 export type TeamUncheckedCreateWithoutWorkspaceInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -582,6 +610,7 @@ export type TeamScalarWhereInput = {
   OR?: Prisma.TeamScalarWhereInput[]
   NOT?: Prisma.TeamScalarWhereInput | Prisma.TeamScalarWhereInput[]
   id?: Prisma.UuidFilter<"Team"> | string
+  ref?: Prisma.StringFilter<"Team"> | string
   workspaceId?: Prisma.UuidFilter<"Team"> | string
   name?: Prisma.StringFilter<"Team"> | string
   key?: Prisma.StringFilter<"Team"> | string
@@ -592,6 +621,7 @@ export type TeamScalarWhereInput = {
 
 export type TeamCreateWithoutMembersInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -603,6 +633,7 @@ export type TeamCreateWithoutMembersInput = {
 
 export type TeamUncheckedCreateWithoutMembersInput = {
   id?: string
+  ref: string
   workspaceId: string
   name: string
   key: string
@@ -630,6 +661,7 @@ export type TeamUpdateToOneWithWhereWithoutMembersInput = {
 
 export type TeamUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -641,6 +673,7 @@ export type TeamUpdateWithoutMembersInput = {
 
 export type TeamUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
@@ -652,6 +685,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
 
 export type TeamCreateManyWorkspaceInput = {
   id?: string
+  ref: string
   name: string
   key: string
   description?: string | null
@@ -661,6 +695,7 @@ export type TeamCreateManyWorkspaceInput = {
 
 export type TeamUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -672,6 +707,7 @@ export type TeamUpdateWithoutWorkspaceInput = {
 
 export type TeamUncheckedUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -683,6 +719,7 @@ export type TeamUncheckedUpdateWithoutWorkspaceInput = {
 
 export type TeamUncheckedUpdateManyWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  ref?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -732,6 +769,7 @@ export type TeamCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.E
 
 export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   name?: boolean
   key?: boolean
@@ -746,6 +784,7 @@ export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type TeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   name?: boolean
   key?: boolean
@@ -757,6 +796,7 @@ export type TeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type TeamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   name?: boolean
   key?: boolean
@@ -768,6 +808,7 @@ export type TeamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type TeamSelectScalar = {
   id?: boolean
+  ref?: boolean
   workspaceId?: boolean
   name?: boolean
   key?: boolean
@@ -776,7 +817,7 @@ export type TeamSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "key" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["team"]>
+export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ref" | "workspaceId" | "name" | "key" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["team"]>
 export type TeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
@@ -799,6 +840,7 @@ export type $TeamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    ref: string
     workspaceId: string
     name: string
     key: string
@@ -1232,6 +1274,7 @@ export interface Prisma__TeamClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface TeamFieldRefs {
   readonly id: Prisma.FieldRef<"Team", 'String'>
+  readonly ref: Prisma.FieldRef<"Team", 'String'>
   readonly workspaceId: Prisma.FieldRef<"Team", 'String'>
   readonly name: Prisma.FieldRef<"Team", 'String'>
   readonly key: Prisma.FieldRef<"Team", 'String'>

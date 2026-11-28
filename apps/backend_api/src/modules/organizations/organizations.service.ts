@@ -8,6 +8,7 @@ import { MembershipStatus, Prisma } from '@said-bzioui/database';
 import type { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
 import { PrismaService } from '../../lib/prisma/prisma.service.js';
 import { AuthzService } from '../authz/authz.service.js';
+import { ReferenceService } from '../../common/references/reference.service.js';
 import { ROLE_KEYS } from '../authz/rbac.constants.js';
 import type { CreateOrganizationDto } from './dto/create-organization.dto.js';
 import type { UpdateOrganizationDto } from './dto/update-organization.dto.js';
@@ -17,6 +18,7 @@ export class OrganizationsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly authzService: AuthzService,
+    private readonly references: ReferenceService,
   ) {}
 
   async create(userId: string, dto: CreateOrganizationDto) {
@@ -30,6 +32,7 @@ export class OrganizationsService {
 
         const organization = await tx.organization.create({
           data: {
+            ref: this.references.generate('organization'),
             name: dto.name.trim(),
             slug: dto.slug.trim().toLowerCase(),
           },
@@ -76,7 +79,7 @@ export class OrganizationsService {
       },
     };
 
-    const [items, total] = await this.prisma.$transaction([
+    const [organizations, total] = await this.prisma.$transaction([
       this.prisma.organization.findMany({
         where,
         skip,
@@ -90,6 +93,26 @@ export class OrganizationsService {
       }),
       this.prisma.organization.count({ where }),
     ]);
+
+    const roleAssignments = organizations.length
+      ? await this.prisma.organizationRoleAssignment.findMany({
+          where: {
+            userId,
+            organizationId: { in: organizations.map((organization) => organization.id) },
+          },
+          select: { organizationId: true, role: { select: { key: true } } },
+        })
+      : [];
+    const rolesByOrganization = new Map<string, string[]>();
+    for (const assignment of roleAssignments) {
+      const roles = rolesByOrganization.get(assignment.organizationId) ?? [];
+      roles.push(assignment.role.key);
+      rolesByOrganization.set(assignment.organizationId, roles);
+    }
+    const items = organizations.map((organization) => ({
+      ...organization,
+      roleKeys: rolesByOrganization.get(organization.id) ?? [],
+    }));
 
     return {
       items,
@@ -175,6 +198,7 @@ export class OrganizationsService {
 
   async assignRole(organizationId: string, targetUserId: string, roleKey: string) {
     return this.prisma.$transaction(async (tx) => {
+      await this.lockOrganization(tx, organizationId);
       await this.authzService.ensureSystemRbac(tx);
 
       const member = await tx.organizationMember.findUnique({
@@ -198,6 +222,11 @@ export class OrganizationsService {
             organizationId,
             role: { key: ROLE_KEYS.ORG_ADMIN },
             userId: { not: targetUserId },
+            user: {
+              organizationMembers: {
+                some: { organizationId, status: MembershipStatus.ACTIVE },
+              },
+            },
           },
         });
         if (adminCount === 0) {
@@ -224,6 +253,8 @@ export class OrganizationsService {
 
   async removeMember(organizationId: string, targetUserId: string) {
     return this.prisma.$transaction(async (tx) => {
+      await this.lockOrganization(tx, organizationId);
+
       const member = await tx.organizationMember.findUnique({
         where: {
           organizationId_userId: { organizationId, userId: targetUserId },
@@ -238,6 +269,11 @@ export class OrganizationsService {
           organizationId,
           role: { key: ROLE_KEYS.ORG_ADMIN },
           userId: { not: targetUserId },
+          user: {
+            organizationMembers: {
+              some: { organizationId, status: MembershipStatus.ACTIVE },
+            },
+          },
         },
       });
       if (remainingAdmins === 0) {
@@ -252,6 +288,19 @@ export class OrganizationsService {
       const workspaceIds = workspaces.map((w) => w.id);
 
       if (workspaceIds.length > 0) {
+        const projects = await tx.project.findMany({
+          where: { workspaceId: { in: workspaceIds } },
+          select: { id: true },
+        });
+        const projectIds = projects.map((project) => project.id);
+        if (projectIds.length > 0) {
+          await tx.projectRoleAssignment.deleteMany({
+            where: { projectId: { in: projectIds }, userId: targetUserId },
+          });
+          await tx.projectMember.deleteMany({
+            where: { projectId: { in: projectIds }, userId: targetUserId },
+          });
+        }
         await tx.workspaceRoleAssignment.deleteMany({
           where: { workspaceId: { in: workspaceIds }, userId: targetUserId },
         });
@@ -272,5 +321,14 @@ export class OrganizationsService {
 
       return { removed: true, userId: targetUserId };
     });
+  }
+
+  private async lockOrganization(
+    tx: Prisma.TransactionClient,
+    organizationId: string,
+  ): Promise<void> {
+    await tx.$queryRaw(
+      Prisma.sql`SELECT id FROM organizations WHERE id = ${organizationId}::uuid FOR UPDATE`,
+    );
   }
 }

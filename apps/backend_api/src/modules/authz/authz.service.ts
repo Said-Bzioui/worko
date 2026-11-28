@@ -131,6 +131,24 @@ export class AuthzService implements OnModuleInit {
     };
   }
 
+  async assertProjectWorkspaceMember(userId: string, projectId: string) {
+    const project = await this.prisma.project.findUnique({
+      where: { id: projectId },
+      select: { id: true, workspaceId: true },
+    });
+
+    if (!project) {
+      throw new ForbiddenException('You do not have access to this project');
+    }
+
+    const workspace = await this.assertWorkspaceMember(userId, project.workspaceId);
+    return {
+      projectId: project.id,
+      workspaceId: workspace.workspaceId,
+      organizationId: workspace.organizationId,
+    };
+  }
+
   async getOrganizationPermissions(
     userId: string,
     organizationId: string,
@@ -187,15 +205,57 @@ export class AuthzService implements OnModuleInit {
     return keys;
   }
 
+  async getProjectPermissions(
+    userId: string,
+    projectId: string,
+    workspaceId: string,
+    organizationId: string,
+  ): Promise<Set<string>> {
+    const [workspaceKeys, assignments] = await Promise.all([
+      this.getWorkspacePermissions(userId, workspaceId, organizationId),
+      this.prisma.projectRoleAssignment.findMany({
+        where: { projectId, userId },
+        include: {
+          role: {
+            include: {
+              permissions: {
+                include: { permission: true },
+              },
+            },
+          },
+        },
+      }),
+    ]);
+
+    const keys = new Set<string>(workspaceKeys);
+    for (const assignment of assignments) {
+      for (const rolePermission of assignment.role.permissions) {
+        keys.add(rolePermission.permission.key);
+      }
+    }
+    return keys;
+  }
+
   async hasPermissions(
     userId: string,
     required: readonly PermissionKey[],
-    scope: { organizationId?: string; workspaceId?: string },
+    scope: { organizationId?: string; workspaceId?: string; projectId?: string },
   ): Promise<boolean> {
     if (required.length === 0) return true;
 
     let granted: Set<string>;
-    if (scope.workspaceId) {
+    if (scope.projectId) {
+      const projectContext = await this.assertProjectWorkspaceMember(
+        userId,
+        scope.projectId,
+      );
+      granted = await this.getProjectPermissions(
+        userId,
+        projectContext.projectId,
+        projectContext.workspaceId,
+        projectContext.organizationId,
+      );
+    } else if (scope.workspaceId) {
       const wsContext = await this.assertWorkspaceMember(userId, scope.workspaceId);
       granted = await this.getWorkspacePermissions(
         userId,

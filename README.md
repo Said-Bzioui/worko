@@ -141,7 +141,7 @@ The API uses the /api/v1 prefix.
 
 - Authentication: /api/v1/auth/*
 - Organizations: /api/v1/organizations
-- Workspaces: /api/v1/organizations/:organizationId/workspaces and /api/v1/workspaces/:workspaceId
+- Workspaces: `/api/v1/orgs/:orgRef/workspaces/:workspaceRef` (see [API route conventions](docs/backend/API_ROUTE_CONVENTIONS.md))
 - Users: /api/v1/users
 - Health check: /api/v1/health
 - Swagger API reference: /docs in development
@@ -154,6 +154,12 @@ Organization and workspace endpoints require an authenticated session. Member-on
 - [Database design](docs/ERD.md)
 - [Organizations API](docs/backend/ORGANIZATIONS.md)
 - [Workspaces API](docs/backend/WORKSPACES.md)
+- [Projects API](docs/backend/PROJECTS.md)
+- [Issue Management API](docs/backend/ISSUES.md)
+- [Issue repository audit](docs/backend/ISSUES_AUDIT.md)
+- [Project members API](docs/backend/PROJECT_MEMBERS.md)
+- [Project components API](docs/backend/PROJECT_COMPONENTS.md)
+- [Project versions API](docs/backend/PROJECT_VERSIONS.md)
 - [Authentication](docs/backend/AUTHENTICATION.md)
 - [Authorization](docs/backend/AUTHORIZATION.md)
 - [SDK release process](docs/SDK_RELEASES.md)

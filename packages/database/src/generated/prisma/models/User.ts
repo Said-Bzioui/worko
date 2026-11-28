@@ -215,6 +215,7 @@ export type UserWhereInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentListRelationFilter
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentListRelationFilter
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentListRelationFilter
+  createdIssues?: Prisma.IssueListRelationFilter
   reportedIssues?: Prisma.IssueListRelationFilter
   assignedIssues?: Prisma.IssueListRelationFilter
   issueWatchers?: Prisma.IssueWatcherListRelationFilter
@@ -247,6 +248,7 @@ export type UserOrderByWithRelationInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentOrderByRelationAggregateInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentOrderByRelationAggregateInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentOrderByRelationAggregateInput
+  createdIssues?: Prisma.IssueOrderByRelationAggregateInput
   reportedIssues?: Prisma.IssueOrderByRelationAggregateInput
   assignedIssues?: Prisma.IssueOrderByRelationAggregateInput
   issueWatchers?: Prisma.IssueWatcherOrderByRelationAggregateInput
@@ -282,6 +284,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentListRelationFilter
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentListRelationFilter
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentListRelationFilter
+  createdIssues?: Prisma.IssueListRelationFilter
   reportedIssues?: Prisma.IssueListRelationFilter
   assignedIssues?: Prisma.IssueListRelationFilter
   issueWatchers?: Prisma.IssueWatcherListRelationFilter
@@ -342,6 +345,7 @@ export type UserCreateInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -374,6 +378,7 @@ export type UserUncheckedCreateInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -406,6 +411,7 @@ export type UserUpdateInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -438,6 +444,7 @@ export type UserUncheckedUpdateInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -668,6 +675,12 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedIssuesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedIssuesInput, Prisma.UserUncheckedCreateWithoutCreatedIssuesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedIssuesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserCreateNestedOneWithoutReportedIssuesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReportedIssuesInput, Prisma.UserUncheckedCreateWithoutReportedIssuesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportedIssuesInput
@@ -678,6 +691,14 @@ export type UserCreateNestedOneWithoutAssignedIssuesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedIssuesInput, Prisma.UserUncheckedCreateWithoutAssignedIssuesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedIssuesInput
   connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedIssuesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedIssuesInput, Prisma.UserUncheckedCreateWithoutCreatedIssuesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedIssuesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedIssuesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedIssuesInput, Prisma.UserUpdateWithoutCreatedIssuesInput>, Prisma.UserUncheckedUpdateWithoutCreatedIssuesInput>
 }
 
 export type UserUpdateOneRequiredWithoutReportedIssuesNestedInput = {
@@ -843,6 +864,7 @@ export type UserCreateWithoutOrganizationRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -874,6 +896,7 @@ export type UserUncheckedCreateWithoutOrganizationRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -921,6 +944,7 @@ export type UserUpdateWithoutOrganizationRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -952,6 +976,7 @@ export type UserUncheckedUpdateWithoutOrganizationRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -983,6 +1008,7 @@ export type UserCreateWithoutWorkspaceRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1014,6 +1040,7 @@ export type UserUncheckedCreateWithoutWorkspaceRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1061,6 +1088,7 @@ export type UserUpdateWithoutWorkspaceRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1092,6 +1120,7 @@ export type UserUncheckedUpdateWithoutWorkspaceRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1123,6 +1152,7 @@ export type UserCreateWithoutProjectRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1154,6 +1184,7 @@ export type UserUncheckedCreateWithoutProjectRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1201,6 +1232,7 @@ export type UserUpdateWithoutProjectRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1232,6 +1264,7 @@ export type UserUncheckedUpdateWithoutProjectRoleAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1264,6 +1297,7 @@ export type UserCreateWithoutCommentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1295,6 +1329,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1342,6 +1377,7 @@ export type UserUpdateWithoutCommentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1373,6 +1409,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1404,6 +1441,7 @@ export type UserCreateWithoutCommentMentionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1435,6 +1473,7 @@ export type UserUncheckedCreateWithoutCommentMentionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1482,6 +1521,7 @@ export type UserUpdateWithoutCommentMentionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1513,6 +1553,7 @@ export type UserUncheckedUpdateWithoutCommentMentionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1544,6 +1585,7 @@ export type UserCreateWithoutAttachmentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1575,6 +1617,7 @@ export type UserUncheckedCreateWithoutAttachmentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1622,6 +1665,7 @@ export type UserUpdateWithoutAttachmentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1653,6 +1697,7 @@ export type UserUncheckedUpdateWithoutAttachmentsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1684,6 +1729,7 @@ export type UserCreateWithoutActivitiesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1715,6 +1761,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1762,6 +1809,7 @@ export type UserUpdateWithoutActivitiesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1793,6 +1841,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1824,6 +1873,7 @@ export type UserCreateWithoutIssueHistoriesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1855,6 +1905,7 @@ export type UserUncheckedCreateWithoutIssueHistoriesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -1902,6 +1953,7 @@ export type UserUpdateWithoutIssueHistoriesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -1933,6 +1985,7 @@ export type UserUncheckedUpdateWithoutIssueHistoriesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -1963,6 +2016,7 @@ export type UserCreateWithoutSessionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -1994,6 +2048,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -2041,6 +2096,7 @@ export type UserUpdateWithoutSessionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -2072,6 +2128,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -2103,6 +2160,7 @@ export type UserCreateWithoutAccountsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -2134,6 +2192,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -2181,6 +2240,7 @@ export type UserUpdateWithoutAccountsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -2212,6 +2272,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -2224,6 +2285,75 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutCreatedIssuesInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  organizationMembers?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  workspaceMembers?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
+  teamMembers?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutUserInput
+  organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
+  workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
+  projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
+  assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
+  issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
+  workflowTransitionLogs?: Prisma.WorkflowTransitionLogCreateNestedManyWithoutActorInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
+  commentMentions?: Prisma.CommentMentionCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUploaderInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutActorInput
+  issueHistories?: Prisma.IssueHistoryCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutCreatedIssuesInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  organizationMembers?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  workspaceMembers?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
+  teamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutUserInput
+  organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
+  assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
+  issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
+  workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedCreateNestedManyWithoutActorInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
+  commentMentions?: Prisma.CommentMentionUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploaderInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutActorInput
+  issueHistories?: Prisma.IssueHistoryUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutCreatedIssuesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedIssuesInput, Prisma.UserUncheckedCreateWithoutCreatedIssuesInput>
 }
 
 export type UserCreateWithoutReportedIssuesInput = {
@@ -2244,6 +2374,7 @@ export type UserCreateWithoutReportedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogCreateNestedManyWithoutActorInput
@@ -2275,6 +2406,7 @@ export type UserUncheckedCreateWithoutReportedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedCreateNestedManyWithoutActorInput
@@ -2311,6 +2443,7 @@ export type UserCreateWithoutAssignedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogCreateNestedManyWithoutActorInput
@@ -2342,6 +2475,7 @@ export type UserUncheckedCreateWithoutAssignedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedCreateNestedManyWithoutActorInput
@@ -2358,6 +2492,81 @@ export type UserUncheckedCreateWithoutAssignedIssuesInput = {
 export type UserCreateOrConnectWithoutAssignedIssuesInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutAssignedIssuesInput, Prisma.UserUncheckedCreateWithoutAssignedIssuesInput>
+}
+
+export type UserUpsertWithoutCreatedIssuesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedIssuesInput, Prisma.UserUncheckedUpdateWithoutCreatedIssuesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedIssuesInput, Prisma.UserUncheckedCreateWithoutCreatedIssuesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedIssuesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedIssuesInput, Prisma.UserUncheckedUpdateWithoutCreatedIssuesInput>
+}
+
+export type UserUpdateWithoutCreatedIssuesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  organizationMembers?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  workspaceMembers?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
+  teamMembers?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutUserNestedInput
+  organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
+  workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
+  projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
+  assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
+  issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
+  workflowTransitionLogs?: Prisma.WorkflowTransitionLogUpdateManyWithoutActorNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
+  commentMentions?: Prisma.CommentMentionUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUploaderNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutActorNestedInput
+  issueHistories?: Prisma.IssueHistoryUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedIssuesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  organizationMembers?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  workspaceMembers?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
+  teamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutUserNestedInput
+  organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
+  assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
+  issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
+  workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutActorNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
+  commentMentions?: Prisma.CommentMentionUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploaderNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutActorNestedInput
+  issueHistories?: Prisma.IssueHistoryUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutReportedIssuesInput = {
@@ -2389,6 +2598,7 @@ export type UserUpdateWithoutReportedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUpdateManyWithoutActorNestedInput
@@ -2420,6 +2630,7 @@ export type UserUncheckedUpdateWithoutReportedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2462,6 +2673,7 @@ export type UserUpdateWithoutAssignedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUpdateManyWithoutActorNestedInput
@@ -2493,6 +2705,7 @@ export type UserUncheckedUpdateWithoutAssignedIssuesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2524,6 +2737,7 @@ export type UserCreateWithoutIssueWatchersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogCreateNestedManyWithoutActorInput
@@ -2555,6 +2769,7 @@ export type UserUncheckedCreateWithoutIssueWatchersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedCreateNestedManyWithoutActorInput
@@ -2602,6 +2817,7 @@ export type UserUpdateWithoutIssueWatchersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUpdateManyWithoutActorNestedInput
@@ -2633,6 +2849,7 @@ export type UserUncheckedUpdateWithoutIssueWatchersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowTransitionLogs?: Prisma.WorkflowTransitionLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2664,6 +2881,7 @@ export type UserCreateWithoutNotificationsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -2695,6 +2913,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -2742,6 +2961,7 @@ export type UserUpdateWithoutNotificationsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -2773,6 +2993,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -2804,6 +3025,7 @@ export type UserCreateWithoutNotificationPreferencesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -2835,6 +3057,7 @@ export type UserUncheckedCreateWithoutNotificationPreferencesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -2882,6 +3105,7 @@ export type UserUpdateWithoutNotificationPreferencesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -2913,6 +3137,7 @@ export type UserUncheckedUpdateWithoutNotificationPreferencesInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -2944,6 +3169,7 @@ export type UserCreateWithoutAuditLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -2975,6 +3201,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3022,6 +3249,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3053,6 +3281,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3083,6 +3312,7 @@ export type UserCreateWithoutProjectMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -3114,6 +3344,7 @@ export type UserUncheckedCreateWithoutProjectMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3161,6 +3392,7 @@ export type UserUpdateWithoutProjectMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3192,6 +3424,7 @@ export type UserUncheckedUpdateWithoutProjectMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3223,6 +3456,7 @@ export type UserCreateWithoutOrganizationMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -3254,6 +3488,7 @@ export type UserUncheckedCreateWithoutOrganizationMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3301,6 +3536,7 @@ export type UserUpdateWithoutOrganizationMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3332,6 +3568,7 @@ export type UserUncheckedUpdateWithoutOrganizationMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3363,6 +3600,7 @@ export type UserCreateWithoutWorkspaceMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -3394,6 +3632,7 @@ export type UserUncheckedCreateWithoutWorkspaceMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3441,6 +3680,7 @@ export type UserUpdateWithoutWorkspaceMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3472,6 +3712,7 @@ export type UserUncheckedUpdateWithoutWorkspaceMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3503,6 +3744,7 @@ export type UserCreateWithoutTeamMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -3534,6 +3776,7 @@ export type UserUncheckedCreateWithoutTeamMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3581,6 +3824,7 @@ export type UserUpdateWithoutTeamMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3612,6 +3856,7 @@ export type UserUncheckedUpdateWithoutTeamMembersInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3644,6 +3889,7 @@ export type UserCreateWithoutWorkflowTransitionLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherCreateNestedManyWithoutUserInput
@@ -3675,6 +3921,7 @@ export type UserUncheckedCreateWithoutWorkflowTransitionLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedCreateNestedManyWithoutUserInput
+  createdIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutCreatedByInput
   reportedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutReporterInput
   assignedIssues?: Prisma.IssueUncheckedCreateNestedManyWithoutAssigneeInput
   issueWatchers?: Prisma.IssueWatcherUncheckedCreateNestedManyWithoutUserInput
@@ -3722,6 +3969,7 @@ export type UserUpdateWithoutWorkflowTransitionLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUpdateManyWithoutUserNestedInput
@@ -3753,6 +4001,7 @@ export type UserUncheckedUpdateWithoutWorkflowTransitionLogsInput = {
   organizationRoleAssignments?: Prisma.OrganizationRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   workspaceRoleAssignments?: Prisma.WorkspaceRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
   projectRoleAssignments?: Prisma.ProjectRoleAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  createdIssues?: Prisma.IssueUncheckedUpdateManyWithoutCreatedByNestedInput
   reportedIssues?: Prisma.IssueUncheckedUpdateManyWithoutReporterNestedInput
   assignedIssues?: Prisma.IssueUncheckedUpdateManyWithoutAssigneeNestedInput
   issueWatchers?: Prisma.IssueWatcherUncheckedUpdateManyWithoutUserNestedInput
@@ -3781,6 +4030,7 @@ export type UserCountOutputType = {
   organizationRoleAssignments: number
   workspaceRoleAssignments: number
   projectRoleAssignments: number
+  createdIssues: number
   reportedIssues: number
   assignedIssues: number
   issueWatchers: number
@@ -3805,6 +4055,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   organizationRoleAssignments?: boolean | UserCountOutputTypeCountOrganizationRoleAssignmentsArgs
   workspaceRoleAssignments?: boolean | UserCountOutputTypeCountWorkspaceRoleAssignmentsArgs
   projectRoleAssignments?: boolean | UserCountOutputTypeCountProjectRoleAssignmentsArgs
+  createdIssues?: boolean | UserCountOutputTypeCountCreatedIssuesArgs
   reportedIssues?: boolean | UserCountOutputTypeCountReportedIssuesArgs
   assignedIssues?: boolean | UserCountOutputTypeCountAssignedIssuesArgs
   issueWatchers?: boolean | UserCountOutputTypeCountIssueWatchersArgs
@@ -3890,6 +4141,13 @@ export type UserCountOutputTypeCountWorkspaceRoleAssignmentsArgs<ExtArgs extends
  */
 export type UserCountOutputTypeCountProjectRoleAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectRoleAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedIssuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IssueWhereInput
 }
 
 /**
@@ -3995,6 +4253,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   organizationRoleAssignments?: boolean | Prisma.User$organizationRoleAssignmentsArgs<ExtArgs>
   workspaceRoleAssignments?: boolean | Prisma.User$workspaceRoleAssignmentsArgs<ExtArgs>
   projectRoleAssignments?: boolean | Prisma.User$projectRoleAssignmentsArgs<ExtArgs>
+  createdIssues?: boolean | Prisma.User$createdIssuesArgs<ExtArgs>
   reportedIssues?: boolean | Prisma.User$reportedIssuesArgs<ExtArgs>
   assignedIssues?: boolean | Prisma.User$assignedIssuesArgs<ExtArgs>
   issueWatchers?: boolean | Prisma.User$issueWatchersArgs<ExtArgs>
@@ -4054,6 +4313,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   organizationRoleAssignments?: boolean | Prisma.User$organizationRoleAssignmentsArgs<ExtArgs>
   workspaceRoleAssignments?: boolean | Prisma.User$workspaceRoleAssignmentsArgs<ExtArgs>
   projectRoleAssignments?: boolean | Prisma.User$projectRoleAssignmentsArgs<ExtArgs>
+  createdIssues?: boolean | Prisma.User$createdIssuesArgs<ExtArgs>
   reportedIssues?: boolean | Prisma.User$reportedIssuesArgs<ExtArgs>
   assignedIssues?: boolean | Prisma.User$assignedIssuesArgs<ExtArgs>
   issueWatchers?: boolean | Prisma.User$issueWatchersArgs<ExtArgs>
@@ -4083,6 +4343,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     organizationRoleAssignments: Prisma.$OrganizationRoleAssignmentPayload<ExtArgs>[]
     workspaceRoleAssignments: Prisma.$WorkspaceRoleAssignmentPayload<ExtArgs>[]
     projectRoleAssignments: Prisma.$ProjectRoleAssignmentPayload<ExtArgs>[]
+    createdIssues: Prisma.$IssuePayload<ExtArgs>[]
     reportedIssues: Prisma.$IssuePayload<ExtArgs>[]
     assignedIssues: Prisma.$IssuePayload<ExtArgs>[]
     issueWatchers: Prisma.$IssueWatcherPayload<ExtArgs>[]
@@ -4508,6 +4769,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   organizationRoleAssignments<T extends Prisma.User$organizationRoleAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationRoleAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workspaceRoleAssignments<T extends Prisma.User$workspaceRoleAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceRoleAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectRoleAssignments<T extends Prisma.User$projectRoleAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectRoleAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectRoleAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdIssues<T extends Prisma.User$createdIssuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdIssuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reportedIssues<T extends Prisma.User$reportedIssuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportedIssuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedIssues<T extends Prisma.User$assignedIssuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedIssuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   issueWatchers<T extends Prisma.User$issueWatchersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issueWatchersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IssueWatcherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5163,6 +5425,30 @@ export type User$projectRoleAssignmentsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ProjectRoleAssignmentScalarFieldEnum | Prisma.ProjectRoleAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.createdIssues
+ */
+export type User$createdIssuesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Issue
+   */
+  select?: Prisma.IssueSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Issue
+   */
+  omit?: Prisma.IssueOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IssueInclude<ExtArgs> | null
+  where?: Prisma.IssueWhereInput
+  orderBy?: Prisma.IssueOrderByWithRelationInput | Prisma.IssueOrderByWithRelationInput[]
+  cursor?: Prisma.IssueWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IssueScalarFieldEnum | Prisma.IssueScalarFieldEnum[]
 }
 
 /**

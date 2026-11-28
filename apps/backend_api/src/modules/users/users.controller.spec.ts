@@ -1,64 +1,54 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AuthGuard } from '../../lib/better-auth/auth.guard.js';
+import type { AuthenticatedUser } from '../../lib/better-auth/auth.types.js';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './users.service.js';
 
 describe('UsersController', () => {
   let controller: UsersController;
 
-  const mockUser = {
+  const mockUser: AuthenticatedUser = {
     id: '550e8400-e29b-41d4-a716-446655440000',
     name: 'Said',
     email: 'said@example.test',
+    image: null,
+    emailVerified: true,
+  };
+
+  const profile = {
+    ...mockUser,
+    createdAt: new Date('2026-01-01T00:00:00.000Z'),
+    updatedAt: new Date('2026-01-01T00:00:00.000Z'),
   };
 
   const mockUsersService = {
-    createUser: vi.fn().mockResolvedValue(mockUser),
-    findAllUsers: vi.fn().mockResolvedValue([mockUser]),
-    getUserById: vi.fn().mockResolvedValue(mockUser),
-    updateUser: vi.fn().mockResolvedValue({ ...mockUser, name: 'Said Updated' }),
-    deleteUser: vi.fn().mockResolvedValue(mockUser),
+    getUserById: vi.fn().mockResolvedValue(profile),
+    updateUser: vi.fn().mockResolvedValue({ ...profile, name: 'Said Updated' }),
   };
 
   beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
+    vi.clearAllMocks();
+    const moduleBuilder = Test.createTestingModule({
       controllers: [UsersController],
-      providers: [
-        {
-          provide: UsersService,
-          useValue: mockUsersService,
-        },
-      ],
-    }).compile();
+      providers: [{ provide: UsersService, useValue: mockUsersService }],
+    }).overrideGuard(AuthGuard).useValue({ canActivate: () => true });
+    const module: TestingModule = await moduleBuilder.compile();
 
     controller = module.get<UsersController>(UsersController);
   });
 
-  it('should create a user', async () => {
+  it('loads only the authenticated user profile', async () => {
+    await expect(controller.getCurrentUser(mockUser)).resolves.toEqual(profile);
+    expect(mockUsersService.getUserById).toHaveBeenCalledWith(mockUser.id);
+  });
+
+  it('updates only the authenticated user profile', async () => {
     await expect(
-      controller.createUser({
-        email: 'said@example.test',
-        password: 'Password123!',
-        name: 'Said',
-      }),
-    ).resolves.toMatchObject({ id: mockUser.id, email: 'said@example.test' });
-  });
-
-  it('should return all users', async () => {
-    await expect(controller.findAll()).resolves.toEqual([mockUser]);
-  });
-
-  it('should return a user by id', async () => {
-    await expect(controller.getUserById(mockUser.id)).resolves.toMatchObject({ id: mockUser.id });
-  });
-
-  it('should update a user', async () => {
-    await expect(controller.updateUser(mockUser.id, { name: 'Said Updated' })).resolves.toMatchObject({
+      controller.updateCurrentUser(mockUser, { name: 'Said Updated' }),
+    ).resolves.toMatchObject({ name: 'Said Updated' });
+    expect(mockUsersService.updateUser).toHaveBeenCalledWith(mockUser.id, {
       name: 'Said Updated',
     });
-  });
-
-  it('should delete a user', async () => {
-    await expect(controller.deleteUser(mockUser.id)).resolves.toMatchObject({ id: mockUser.id });
   });
 });

@@ -16,6 +16,7 @@ export interface AuthenticatedSession {
 export interface TenantContext {
   organizationId?: string;
   workspaceId?: string;
+  projectId?: string;
 }
 
 export interface AuthenticatedRequest extends Request {

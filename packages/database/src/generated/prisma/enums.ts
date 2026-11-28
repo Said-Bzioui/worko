@@ -110,7 +110,8 @@ export const IssueLinkType = {
   RELATES_TO: 'RELATES_TO',
   DUPLICATES: 'DUPLICATES',
   IS_DUPLICATED_BY: 'IS_DUPLICATED_BY',
-  DEPENDS_ON: 'DEPENDS_ON'
+  DEPENDS_ON: 'DEPENDS_ON',
+  CLONES: 'CLONES'
 } as const
 
 export type IssueLinkType = (typeof IssueLinkType)[keyof typeof IssueLinkType]
